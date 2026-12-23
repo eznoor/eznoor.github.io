@@ -184,3 +184,25 @@ de Instagram y en WhatsApp Business.
   `js/config.js` y aparece un botón «Déjanos una reseña».
 - **Galería:** usa las mismas fotos del portafolio (las primeras 8).
 
+## 10. Si subí los archivos pero el sitio no cambia
+
+1. **Revisa dónde quedaron los archivos.** En la página principal del repositorio, `index.html` y las
+   carpetas `css`, `js` e `images` deben verse en la raíz. Si ves una carpeta llamada `eznoor-sitio`,
+   subiste la carpeta y no su contenido: bórrala y vuelve a subir el contenido.
+2. **Confirma que se publicó.** En el repositorio abre la pestaña **Actions**: debe haber una ejecución
+   «pages build and deployment» en verde (con palomita). Si está en amarillo, espera unos minutos; si
+   está en rojo, abre la ejecución para ver el error.
+3. **Mira la fecha de los archivos.** Abre `css/estilo.css` en GitHub: arriba dice cuándo fue el
+   último cambio. Debe ser el de tu última subida.
+4. **Evita el caché del navegador.** Recarga con Cmd + Shift + R, abre una ventana privada, o agrega
+   `?v=2` al final de la dirección. GitHub Pages guarda cada archivo unos 10 minutos.
+5. **Comprueba el archivo publicado.** Abre `https://eznoor.github.io/css/estilo.css` y busca una línea
+   que sepas que cambió. Si ahí está nueva pero la página se ve igual, es el caché del navegador.
+
+Los archivos HTML llevan un número de versión en los enlaces a CSS y JS (`?v=…`), para que el
+navegador los refresque cuando el HTML cambia.
+
+**Para saber qué versión tienes publicada:** abre `https://eznoor.github.io/version.txt`. Debe mostrar el
+mismo número que lleva el nombre del ZIP que subiste (por ejemplo `20261223b`). Si muestra otro, estás
+viendo (o subiste) una versión anterior.
+
