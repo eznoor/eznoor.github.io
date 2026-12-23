@@ -117,7 +117,9 @@
        'Por supuesto. Cuéntanos qué necesitas y preparamos una cotización a tu medida.',
        'Of course. Tell us what you need and we will prepare a custom quote for you.']
     ];
-    $('#faq').innerHTML = f.map(x => `<details><summary>${esc(P(x[0], x[1]))}</summary><p>${esc(P(x[2], x[3]))}</p></details>`).join('');
+    const item = x => `<details><summary>${esc(P(x[0], x[1]))}</summary><p>${esc(P(x[2], x[3]))}</p></details>`;
+    const mid = Math.ceil(f.length / 2);
+    $('#faq').innerHTML = `<div class="col">${f.slice(0, mid).map(item).join('')}</div><div class="col">${f.slice(mid).map(item).join('')}</div>`;
   }
 
   function renderContact(){

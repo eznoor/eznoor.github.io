@@ -41,7 +41,25 @@ El sitio tiene un interruptor ESP / ENG arriba. Recuerda la elección de cada vi
 Si quieres compartir el sitio directamente en inglés, agrega `?lang=en` al final de la
 dirección.
 
-## 4. Publícalo (elige una opción)
+## 4. Logo, favicon y fotos
+
+Todo va en la carpeta `images`. Los nombres deben ser exactos:
+
+| Archivo | Para qué sirve |
+|---|---|
+| `logo.png` | Reemplaza el texto «EZNOOR.» del encabezado y del pie. Horizontal, fondo transparente, versión clara o turquesa. |
+| `favicon.png` | Ícono de la pestaña. Cuadrado, 512 × 512 px, solo el símbolo. |
+| `hero.jpg` | Foto de la portada. Vertical (4:5), por ejemplo 1400 × 1750 px. |
+| `david.jpg` | Tu foto de «Sobre mí». 800 × 1000 px. |
+| `og.jpg` | Imagen al compartir el enlace por WhatsApp o Facebook. 1200 × 630 px. |
+| `portafolio/…` | 4 fotos por categoría: `bodas-1.jpg` … `drone-4.jpg` (lista completa en `images/LEEME.txt`). |
+
+Para subirlas a GitHub: abre la carpeta `images` del repositorio, toca **Add file → Upload files**,
+arrastra los archivos y la carpeta `portafolio`, y toca **Commit changes**. Para cambiar una foto,
+sube otra con el mismo nombre y reemplaza la anterior. Espera unos minutos y recarga con
+Cmd + Shift + R.
+
+## 5. Publícalo (elige una opción)
 
 ### Opción A: GitHub Pages (gratis, estable). Paso a paso
 
@@ -113,12 +131,12 @@ Si prefieres que la dirección sea `TU-USUARIO.github.io/eznoor/`, nombra el rep
 - **Netlify y Vercel gratis:** tienen límites de uso y, según el plan, pueden restringir el
   uso comercial.
 
-## 5. Dirección propia (opcional, no es gratis)
+## 6. Dirección propia (opcional, no es gratis)
 
 Puedes comprar un dominio (por ejemplo `eznoor.com`) y conectarlo a GitHub Pages o a
 Cloudflare. El dominio se paga al año; el hosting sigue siendo gratis.
 
-## 6. Después de publicar
+## 7. Después de publicar
 
 - Pon la dirección del sitio en la biografía de Instagram y en Facebook.
 - Crea tu ficha en Google Business Profile con esa dirección.
@@ -126,3 +144,26 @@ Cloudflare. El dominio se paga al año; el hosting sigue siendo gratis.
 - Usa un solo teléfono (el de WhatsApp Business) en todos lados.
 - En `index.html`, cambia la línea `og:image` por la dirección completa de tu imagen, por
   ejemplo `https://TU-SITIO/images/og.jpg`, para que se vea bien al compartir.
+
+## 8. Cómo aplicar los cambios que te entregue Claude
+
+Cada vez que se haga un cambio al sitio, recibirás un `eznoor-sitio.zip` completo y actualizado.
+
+1. Descomprime el ZIP.
+2. En GitHub, en la raíz del repositorio, toca **Add file → Upload files**.
+3. Selecciona todo lo que hay dentro de la carpeta (Cmd + A) y arrástralo a la página.
+4. Toca **Commit changes**. GitHub reemplaza los archivos que cambiaron y deja igual los demás.
+5. Espera unos minutos y recarga el sitio con Cmd + Shift + R.
+
+Tus fotos de `images` no se tocan: el ZIP no las trae, así que no se borran ni se reemplazan.
+
+**Importante:** si editas un archivo directamente en GitHub (por ejemplo `js/config.js`), avísale a
+Claude qué cambiaste. Si no, la próxima vez que subas el ZIP completo, ese archivo volvería a la
+versión anterior.
+
+### Si le envías fotos, logo o favicon a Claude
+
+Claude puede recortarlas, cambiarles el tamaño, optimizarlas y ponerles el nombre correcto. Te
+devuelve un ZIP con la carpeta `images` lista: lo descomprimes, arrastras la carpeta `images` a
+«Upload files» y haces **Commit changes**.
+

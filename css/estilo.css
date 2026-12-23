@@ -46,7 +46,10 @@ section{padding:clamp(70px,10vw,120px) 0;scroll-margin-top:72px}
 header.site{position:sticky;top:0;z-index:50;background:rgba(11,15,17,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font:600 1.25rem var(--sans);letter-spacing:.04em}
-.brand img{height:34px;width:auto}
+/* Si existe images/logo.png se muestra el logo; si no, el texto EZNOOR. */
+.brand img{display:none;height:40px;width:auto;max-width:200px}
+.brand.has-logo img{display:block}
+.brand.has-logo span{display:none}
 .hright{display:flex;align-items:center;gap:12px}
 nav.main{display:flex;align-items:center;gap:26px}
 nav.main a{color:var(--muted);text-decoration:none;font-size:.68rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase}
@@ -223,11 +226,13 @@ dialog#lb button{position:absolute;top:8px;right:8px;min-width:44px;min-height:4
 /* Enlace a la política */
 .pol-link{margin:34px 0 0;font-size:.95rem}
 /* Preguntas */
-.faq{max-width:860px;margin-top:34px}
+.faq{margin-top:34px;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,5vw,72px);align-items:start}
+@media (max-width:860px){.faq{grid-template-columns:1fr}.faq .col + .col details:first-child{border-top:0}}
 .faq details{border-top:1px solid var(--line)}
-.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq .col:last-child details:last-child,.faq .col:first-child details:last-child{border-bottom:1px solid var(--line)}
+@media (max-width:860px){.faq .col:first-child details:last-child{border-bottom:0}}
 .faq summary{cursor:pointer;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:600 .9rem var(--sans);letter-spacing:.02em}
-.faq summary::after{content:"+";font:300 1.6rem var(--sans);color:var(--accent)}
+.faq summary::after{content:"+";font:300 1.6rem var(--sans);color:var(--accent);flex:none}
 .faq details[open] summary::after{content:"–"}
 .faq details p{color:var(--muted);padding-bottom:18px;margin:0}
 
@@ -303,3 +308,11 @@ footer.site small{display:block;text-align:center;color:var(--muted);margin-top:
 footer.site .flinks{margin-top:26px;text-align:center}
 footer.site .flinks a{color:var(--muted);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
 footer.site .flinks a:hover{color:var(--text);border-color:var(--text)}
+
+/* Botón flotante de WhatsApp: logo + texto (solo logo en celular) */
+.fab .wa-logo{width:26px;height:26px;fill:currentColor;flex:none}
+@media (max-width:600px){
+  .fab{width:58px;height:58px;min-height:0;padding:0;justify-content:center;border-radius:50%}
+  .fab span{display:none}
+  .fab .wa-logo{width:30px;height:30px}
+}

@@ -113,8 +113,8 @@ const SITE = {
 
   /* Testimonios: [texto es, texto en, nombre, [etiqueta es, etiqueta en]] */
   testimonios: [
-    ['Nos gustó mucho el trato y los precios de nuestra última boda, en la iglesia de San Ignacio. Mi foto favorita fue la del beso en el altar.',
-     'We loved the service and the prices at our most recent wedding, at the San Ignacio church. My favorite photo was the one of the kiss at the altar.',
+    ['Nos gustó mucho el trato y comunicación, también el precio en el que quedó nuestra boda en la iglesia de San Ignacio. Mi foto favorita fue la del beso en el altar.',
+     'We really appreciated the service and communication, as well as the price of our wedding at the San Ignacio church. My favorite photo was the one of the kiss at the altar.',
      'Y. Barrantes', ['Boda','Wedding']],
     ['La respuesta fue rapidísima y el equipo hizo un trabajo genial en el cumpleaños de mi mamá. Capturaron cada risa y momento especial al lado de ella, buen precio brindado. Me encantó cómo salieron las fotos, y mi mamá está feliz. ¡Gracias por todo, de verdad!',
      'Super fast reply and the team did a great job at my mom’s birthday. They captured every laugh and special moment with her, and the price was good. I loved how the photos turned out, and my mom is thrilled. Thank you for everything, truly!',
