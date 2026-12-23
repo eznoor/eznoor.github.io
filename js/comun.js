@@ -37,7 +37,14 @@ const ICONS = {
   facebook:'<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>',
   whatsapp:'<path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.6L3 21z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2-2 1z"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
-  pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'
+  pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+  userplus:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  doc:'<path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  share:'<circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="M8.2 10.8l7.1-3.6M8.2 13.2l7.1 3.6"/>',
+  form:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>'
 };
 const ico = n => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 /* Logo de WhatsApp relleno (para el botón flotante) */
@@ -45,9 +52,10 @@ const WA_LOGO = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.
 const waLogo = () => `<svg class="wa-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="${WA_LOGO}"/></svg>`;
 
 const TITLES = {
-  home: ['Eznoor Photography | Fotógrafo de bodas, XV años y eventos en Costa Rica', 'Eznoor Photography | Wedding, quinceañera and event photographer in Costa Rica'],
+  home: ['Eznoor Photography | Fotógrafo de bodas, XV años y eventos en Costa Rica', 'Eznoor Photography | Wedding, XV and event photographer in Costa Rica'],
   nombre: ['El nombre | Eznoor Photography', 'The name | Eznoor Photography'],
-  politicas: ['Política de reservas y pagos | Eznoor Photography', 'Booking and payment policy | Eznoor Photography']
+  politicas: ['Política de reservas y pagos | Eznoor Photography', 'Booking and payment policy | Eznoor Photography'],
+  tarjeta: ['David Benavides · Eznoor Photography', 'David Benavides · Eznoor Photography']
 };
 
 function redes(){
@@ -55,6 +63,8 @@ function redes(){
 }
 
 function renderChrome(){
+  document.title = TITLES[document.body.dataset.page][ix()];
+  if (!$('#hdr')) return;   // la tarjeta digital no lleva encabezado
   const home = document.body.dataset.page === 'home';
   const base = home ? '' : LINKS.inicio;
   const nav = [

@@ -130,7 +130,7 @@
       <li>${ico('facebook')}<b>Facebook</b> <a target="_blank" rel="noopener" href="${esc(SITE.facebook)}">Eznoor</a></li>
       <li>${ico('pin')}<b>${esc(tx('contact.where'))}</b><span class="v">${esc(L(SITE.ubicacion))} · ${esc(tx('contact.cover'))}</span></li>`;
     const sel = $('#f-tipo'), keep = sel.selectedIndex;
-    const tipos = [['Boda','Wedding'],['XV años','XV (Quinceañera)'],['Cumpleaños, bautizo o baby shower','Birthday, baptism or baby shower'],['Evento corporativo','Corporate event'],['Sesión de fotos','Photo session'],['Fotografía de producto','Product photography'],['Video o drone','Video or drone'],['Otro','Other']];
+    const tipos = [['Boda','Wedding'],['XV años','XV'],['Cumpleaños, bautizo o baby shower','Birthday, baptism or baby shower'],['Evento corporativo','Corporate event'],['Sesión de fotos','Photo session'],['Fotografía de producto','Product photography'],['Video o drone','Video or drone'],['Otro','Other']];
     sel.innerHTML = tipos.map(t => `<option>${esc(P(t[0], t[1]))}</option>`).join('');
     sel.selectedIndex = keep > 0 ? keep : 0;
   }
@@ -189,7 +189,7 @@
     });
     $('#ld').textContent = JSON.stringify({
       '@context':'https://schema.org', '@type':'ProfessionalService', name:SITE.nombre,
-      description:'Fotografía y video para bodas, XV años, eventos y sesiones en Costa Rica. Photography and video for weddings, quinceañeras and events in Costa Rica.',
+      description:'Fotografía y video para bodas, XV años, eventos y sesiones en Costa Rica. Photography and video for weddings, XV and events in Costa Rica.',
       telephone:'+' + SITE.whatsapp, email:SITE.correo,
       address:{'@type':'PostalAddress', addressLocality:'San José', addressCountry:'CR'},
       areaServed:'Costa Rica', priceRange:'₡₡', knowsLanguage:['es','en'],

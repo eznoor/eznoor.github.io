@@ -9,6 +9,9 @@ const NUBE = ['Entrega a la nube en alta definición', 'Cloud delivery in high d
 
 const SITE = {
   nombre: 'Eznoor Photography',
+  nombreCompleto: 'David Benavides',
+  sitio: 'https://eznoor.github.io/',
+  tarjetaUrl: 'https://eznoor.github.io/tarjeta.html',
   whatsapp: '50687902940',              // solo números, con 506 al inicio
   whatsappVisible: '+506 8790-2940',
   correo: 'eznooryt@gmail.com',
@@ -17,6 +20,7 @@ const SITE = {
   facebook: 'https://www.facebook.com/EZN00R',
   flickr: 'https://www.flickr.com/photos/158588474@N05/',
   formulario: 'https://docs.google.com/forms/d/1YQNiMasyUqL9nbd90fY9whw_MqMup7F6TguEpzHBKz4/viewform',   // enlace para responder el formulario (no el de edición)
+  resena: '',                            // enlace para dejar una reseña en Google (déjalo vacío hasta tenerlo)
   reservaPct: 50,                        // porcentaje de la reserva
   horasVigencia: 48,                     // horas que se guarda la fecha sin pago
   plazoEntrega: ['15 días hábiles', '15 business days'],   // revisa que sea el plazo real
@@ -37,7 +41,7 @@ const SITE = {
   referidos: ['', ''],
 
   categoriasPaquetes: {
-    bodas:['Bodas','Weddings'], xv:['XV años','XV (Quinceañera)'], eventos:['Eventos','Events'],
+    bodas:['Bodas','Weddings'], xv:['XV años','XV'], eventos:['Eventos sociales','Social events'],
     sesiones:['Sesiones','Sessions'], medida:['A medida','Custom']
   },
   /* Paquetes: price en colones; pop = destacado; dur = duración; fotos = fotos editadas */
@@ -78,7 +82,7 @@ const SITE = {
   ],
 
   categoriasFotos: {
-    bodas:['Bodas','Weddings'], xv:['XV años','XV (Quinceañera)'], eventos:['Eventos','Events'],
+    bodas:['Bodas','Weddings'], xv:['XV años','XV'], eventos:['Eventos sociales','Social events'],
     sesiones:['Sesiones','Sessions'], producto:['Producto','Product'], drone:['Drone','Drone']
   },
   /* Portafolio: pon tus fotos en images/portafolio/ con estos nombres, o cambia los nombres aquí.
@@ -86,25 +90,25 @@ const SITE = {
      Si falta una foto, se muestra un recuadro vacío con el nombre de la categoría. */
   portafolio: [
     ['bodas','images/portafolio/bodas-1.jpg',['Fotografía de boda','Wedding photograph']],
-    ['xv','images/portafolio/xv-1.jpg',['Fotografía de XV años','Quinceañera photograph']],
+    ['xv','images/portafolio/xv-1.jpg',['Fotografía de XV años','XV photograph']],
     ['sesiones','images/portafolio/sesiones-1.jpg',['Fotografía de sesión','Session photograph']],
     ['eventos','images/portafolio/eventos-1.jpg',['Fotografía de evento','Event photograph']],
     ['producto','images/portafolio/producto-1.jpg',['Fotografía de producto','Product photograph']],
     ['drone','images/portafolio/drone-1.jpg',['Toma aérea con drone','Aerial drone shot']],
     ['bodas','images/portafolio/bodas-2.jpg',['Fotografía de boda','Wedding photograph']],
-    ['xv','images/portafolio/xv-2.jpg',['Fotografía de XV años','Quinceañera photograph']],
+    ['xv','images/portafolio/xv-2.jpg',['Fotografía de XV años','XV photograph']],
     ['sesiones','images/portafolio/sesiones-2.jpg',['Fotografía de sesión','Session photograph']],
     ['eventos','images/portafolio/eventos-2.jpg',['Fotografía de evento','Event photograph']],
     ['producto','images/portafolio/producto-2.jpg',['Fotografía de producto','Product photograph']],
     ['drone','images/portafolio/drone-2.jpg',['Toma aérea con drone','Aerial drone shot']],
     ['bodas','images/portafolio/bodas-3.jpg',['Fotografía de boda','Wedding photograph']],
-    ['xv','images/portafolio/xv-3.jpg',['Fotografía de XV años','Quinceañera photograph']],
+    ['xv','images/portafolio/xv-3.jpg',['Fotografía de XV años','XV photograph']],
     ['sesiones','images/portafolio/sesiones-3.jpg',['Fotografía de sesión','Session photograph']],
     ['eventos','images/portafolio/eventos-3.jpg',['Fotografía de evento','Event photograph']],
     ['producto','images/portafolio/producto-3.jpg',['Fotografía de producto','Product photograph']],
     ['drone','images/portafolio/drone-3.jpg',['Toma aérea con drone','Aerial drone shot']],
     ['bodas','images/portafolio/bodas-4.jpg',['Fotografía de boda','Wedding photograph']],
-    ['xv','images/portafolio/xv-4.jpg',['Fotografía de XV años','Quinceañera photograph']],
+    ['xv','images/portafolio/xv-4.jpg',['Fotografía de XV años','XV photograph']],
     ['sesiones','images/portafolio/sesiones-4.jpg',['Fotografía de sesión','Session photograph']],
     ['eventos','images/portafolio/eventos-4.jpg',['Fotografía de evento','Event photograph']],
     ['producto','images/portafolio/producto-4.jpg',['Fotografía de producto','Product photograph']],

@@ -1,6 +1,9 @@
 FOTOS DEL SITIO
 ===============
 
+YA INCLUIDOS en esta carpeta: logo.png, favicon.png, david.jpg, og.jpg y qr-tarjeta.png.
+FALTAN: hero.jpg y las fotos de la carpeta portafolio.
+
 Pon tus fotos en esta carpeta con estos nombres exactos (o cambia los nombres
 en js/config.js, en la sección "portafolio"):
 

@@ -6,12 +6,15 @@ El sitio es una carpeta de archivos. No necesitas instalar nada.
 index.html        Página de inicio
 nombre.html       Página "El nombre" (la historia de Eznoor)
 politicas.html    Página "Política de reservas y pagos"
+tarjeta.html      Tarjeta digital (contacto, redes, cotizar, galería y QR)
+contacto.vcf      Archivo de contacto que se descarga con «Guardar contacto»
 css/estilo.css    Colores y diseño
 js/config.js      Teléfono, redes, precios, paquetes, fotos y testimonios
 js/textos.js      Todos los textos, en español y en inglés
 js/comun.js       Menú e idioma (no necesitas tocarlo)
 js/inicio.js      Arma la página de inicio (no necesitas tocarlo)
 js/politicas.js   Texto de la política de reservas y pagos (español e inglés)
+js/tarjeta.js     Arma la tarjeta digital
 images/           Tus fotos (lee images/LEEME.txt)
 ```
 
@@ -166,4 +169,18 @@ versión anterior.
 Claude puede recortarlas, cambiarles el tamaño, optimizarlas y ponerles el nombre correcto. Te
 devuelve un ZIP con la carpeta `images` lista: lo descomprimes, arrastras la carpeta `images` a
 «Upload files» y haces **Commit changes**.
+
+## 9. Tarjeta digital
+
+Está en `https://eznoor.github.io/tarjeta.html`. Es la dirección que va en el QR, en la biografía
+de Instagram y en WhatsApp Business.
+
+- **Datos de contacto:** nombre, teléfono, correo, redes y formulario salen de `js/config.js`.
+- **Guardar contacto:** descarga `contacto.vcf` (nombre, teléfono, correo, sitio y redes). Si cambias
+  un dato, edita también ese archivo con el Bloc de notas.
+- **QR:** `images/qr-tarjeta.png` ya apunta a la tarjeta. Imprímelo en tus tarjetas, stickers o
+  empaques. Si algún día cambias de dirección, hay que generar un QR nuevo.
+- **Reseñas:** cuando tengas el enlace de reseñas de Google, pégalo en la línea `resena` de
+  `js/config.js` y aparece un botón «Déjanos una reseña».
+- **Galería:** usa las mismas fotos del portafolio (las primeras 8).
 

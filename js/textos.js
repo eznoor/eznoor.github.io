@@ -19,8 +19,8 @@ const TX = {
   /* Portada */
   'hero.t1': ['Foto', 'Photo'],
   'hero.t2': ['grafía', 'graphy'],
-  'hero.h1sr': ['Fotografía y video para bodas, XV años y eventos en Costa Rica', 'Photography and video for weddings, quinceañeras and events in Costa Rica'],
-  'hero.kicker': ['Bodas · XV años · Eventos · Video', 'Weddings · Quinceañeras · Events · Video'],
+  'hero.h1sr': ['Fotografía y video para bodas, XV años y eventos en Costa Rica', 'Photography and video for weddings, XV and events in Costa Rica'],
+  'hero.kicker': ['Bodas · XV años · Eventos · Video', 'Weddings · XV · Events · Video'],
   'hero.lede': ['Contamos tus momentos más importantes con cuidado, luz y mucha atención a los detalles. En todo Costa Rica.', 'We tell the story of your most important moments with care, light and attention to detail. All across Costa Rica.'],
   'hero.cta1': ['Cotizar ahora', 'Get a quote'],
   'hero.cta2': ['Ver precios', 'See pricing'],
@@ -31,7 +31,7 @@ const TX = {
   'about.p1': ['Somos narradores visuales: fotógrafos y videógrafos apasionados por capturar las historias que hacen única cada vida. Detrás de cada lente hay un equipo dedicado a convertir momentos fugaces en recuerdos que duran.',
                'We are visual storytellers: photographers and videographers passionate about capturing the stories that make every life unique. Behind every lens there is a team dedicated to turning fleeting moments into memories that last.'],
   'about.p2': ['Cubrimos <b>bodas, XV años, cumpleaños, bautizos, eventos corporativos, sesiones y fotografía de producto</b>, en foto y en video (con drone*).',
-               'We cover <b>weddings, quinceañeras (XV años), birthdays, baptisms, corporate events, photo sessions and product photography</b>, in photo and video (with drone*).'],
+               'We cover <b>weddings, XV, birthdays, baptisms, corporate events, photo sessions and product photography</b>, in photo and video (with drone*).'],
   'fn.prints': ['** También hacemos impresiones: tus fotos se pueden entregar impresas, con marco si lo prefieres.', '** We also offer prints: your photos can be delivered printed, framed if you prefer.'],
   'fn.drone': ['* El drone se usa solo en espacios abiertos y con buen clima.', '* The drone is only used in open spaces and in good weather.'],
 
