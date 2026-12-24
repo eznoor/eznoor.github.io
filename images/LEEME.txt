@@ -2,39 +2,35 @@ FOTOS DEL SITIO
 ===============
 
 YA INCLUIDOS en esta carpeta: logo.png, favicon.png, david.jpg, og.jpg y qr-tarjeta.png.
-FALTAN: hero.jpg y las fotos de la carpeta portafolio.
+FALTAN: hero.jpg, las 8 fotos de "destacadas" y las 24 del "portafolio".
 
-Pon tus fotos en esta carpeta con estos nombres exactos (o cambia los nombres
-en js/config.js, en la sección "portafolio"):
+ESTRUCTURA
+----------
+images/
+  logo.png  favicon.png  david.jpg  og.jpg  qr-tarjeta.png     (ya están)
+  hero.jpg            Portada. Vertical (4:5), ej. 1400 x 1750 px, menos de 400 KB.
+  destacadas/         CARRUSEL con flechas de arriba y mini galería de la tarjeta. 8 fotos:
+                        destacada-1.jpg ... destacada-8.jpg
+                      Elige tus mejores fotos, de cualquier categoría. Se recortan en vertical (3:4).
+  portafolio/         GALERÍA con filtros por categoría. 4 fotos por categoría, DISTINTAS a las destacadas:
+                        bodas-1.jpg ... bodas-4.jpg
+                        xv-1.jpg ... xv-4.jpg
+                        sesiones-1.jpg ... sesiones-4.jpg
+                        eventos-1.jpg ... eventos-4.jpg        (es la categoría "Eventos sociales")
+                        producto-1.jpg ... producto-4.jpg
+                        drone-1.jpg ... drone-4.jpg
+                      Pueden ser verticales u horizontales: la galería respeta la forma de cada foto.
 
-  logo.png          Tu logo horizontal en PNG con fondo transparente, unos 600 px de ancho.
-                    Como el sitio es oscuro, usa la versión CLARA o TURQUESA del logo.
-                    Aparece en el encabezado y en el pie en lugar del texto "EZNOOR.".
-  favicon.png       El ícono de la pestaña del navegador. Cuadrado, 512 x 512 px, PNG.
-                    Usa solo el símbolo o la inicial de tu logo, sin texto (se ve muy pequeño).
-  hero.jpg          Foto de la portada. Mejor vertical (4:5), por ejemplo 1400 x 1750 px,
-                    menos de 400 KB. Un retrato o una foto de pareja con fondo oscuro se ve
-                    mejor. El texto grande se superpone en el lado izquierdo de la foto.
-  david.jpg         Tu foto para "Sobre mí". 800 x 1000 px (vertical).
-  og.jpg            Imagen que sale al compartir el sitio en WhatsApp o Facebook.
-                    1200 x 630 px.
-
-  portafolio/       Las fotos del portafolio, 4 por categoría:
-                      bodas-1.jpg ... bodas-4.jpg
-                      xv-1.jpg ... xv-4.jpg
-                      sesiones-1.jpg ... sesiones-4.jpg
-                      eventos-1.jpg ... eventos-4.jpg
-                      producto-1.jpg ... producto-4.jpg
-                      drone-1.jpg ... drone-4.jpg
-
-COMO EXPORTAR DESDE LIGHTROOM
+CÓMO EXPORTAR DESDE LIGHTROOM
 -----------------------------
-  Formato: JPEG
-  Calidad: 75 a 80
-  Redimensionar: lado largo de 1800 px
-  Resolución: 72 ppp
-  Espacio de color: sRGB
-  Cada foto debería pesar entre 150 y 350 KB. Así el sitio carga rápido en celular.
+  Formato: JPEG        Calidad: 75 a 80       Lado largo: 1800 px
+  Espacio de color: sRGB       Resolución: 72 ppp
+  Cada foto debería pesar entre 150 y 350 KB.
 
-Si una foto no está, el sitio muestra un recuadro vacío con el nombre de la
-categoría y del archivo. Puedes ir agregándolas poco a poco.
+SI NO TIENES TODAS LAS FOTOS
+----------------------------
+Mientras falte una foto, el sitio muestra un recuadro con rayas y el nombre del archivo.
+Cuando vayas a publicar y aún falten fotos, abre js/config.js y cambia
+  ocultarVacias: false   por   ocultarVacias: true
+y los recuadros vacíos dejan de mostrarse.
+También puedes quitar o agregar filas en las listas "destacadas" y "portafolio" de js/config.js.

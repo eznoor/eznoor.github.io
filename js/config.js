@@ -81,11 +81,30 @@ const SITE = {
     {cat:'medida', custom:true}
   ],
 
+  /* Ocultar recuadros vacíos: déjalo en false mientras armas el sitio (verás dónde falta cada foto).
+     Cuando vayas a publicar y te falten fotos, ponlo en true y los recuadros vacíos no se muestran. */
+  ocultarVacias: false,
+
+  /* FOTOS DESTACADAS: el carrusel con flechas de arriba y la mini galería de la tarjeta.
+     Son 8 fotos propias (no se repiten en el portafolio). Carpeta: images/destacadas/
+     Formato: [archivo, [descripción es, descripción en]] */
+  destacadas: [
+    ['images/destacadas/destacada-1.jpg',['Fotografía destacada 1','Featured photograph 1']],
+    ['images/destacadas/destacada-2.jpg',['Fotografía destacada 2','Featured photograph 2']],
+    ['images/destacadas/destacada-3.jpg',['Fotografía destacada 3','Featured photograph 3']],
+    ['images/destacadas/destacada-4.jpg',['Fotografía destacada 4','Featured photograph 4']],
+    ['images/destacadas/destacada-5.jpg',['Fotografía destacada 5','Featured photograph 5']],
+    ['images/destacadas/destacada-6.jpg',['Fotografía destacada 6','Featured photograph 6']],
+    ['images/destacadas/destacada-7.jpg',['Fotografía destacada 7','Featured photograph 7']],
+    ['images/destacadas/destacada-8.jpg',['Fotografía destacada 8','Featured photograph 8']]
+  ],
+
   categoriasFotos: {
     bodas:['Bodas','Weddings'], xv:['XV años','XV'], eventos:['Eventos sociales','Social events'],
     sesiones:['Sesiones','Sessions'], producto:['Producto','Product'], drone:['Drone','Drone']
   },
-  /* Portafolio: pon tus fotos en images/portafolio/ con estos nombres, o cambia los nombres aquí.
+  /* PORTAFOLIO (la galería con filtros por categoría): carpeta images/portafolio/, 4 fotos por categoría.
+     Aquí van fotos distintas a las destacadas. Puedes cambiar los nombres o la cantidad.
      Formato: [categoría, archivo, [descripción es, descripción en]]
      Si falta una foto, se muestra un recuadro vacío con el nombre de la categoría. */
   portafolio: [

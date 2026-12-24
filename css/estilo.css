@@ -36,7 +36,7 @@ section{padding:clamp(70px,10vw,120px) 0;scroll-margin-top:72px}
 
 /* Botones */
 .btn{border-radius:8px;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 32px;border:1px solid rgba(233,239,240,.55);background:transparent;color:var(--text);font:600 .74rem var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;text-align:center;transition:background .2s,color .2s,border-color .2s}
-.btn:hover{background:var(--text);color:var(--bg)}
+.btn:hover,nav.main a.btn:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.solid{background:var(--text);border-color:var(--text);color:var(--bg);font-weight:600}
 .stack{display:flex;flex-direction:column;gap:12px;margin-top:auto}
 .btn.solid:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -154,11 +154,12 @@ nav.main a.btn{color:var(--text)}
 .tab{background:none;border:0;border-bottom:1px solid transparent;color:var(--muted);font:400 1.15rem var(--serif);min-height:44px;cursor:pointer;padding:0 2px}
 .tab[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
 .tab:hover{color:var(--text)}
-.gallery{columns:4 220px;column-gap:12px}
-.gallery .shot{break-inside:avoid;margin:0 0 12px}
+.gallery{display:flex;gap:12px;align-items:flex-start}
+.gcol{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.gallery .shot{margin:0}
 .gallery .shot img{height:auto}
 .gallery .shot.empty.r0{aspect-ratio:3/4}.gallery .shot.empty.r1{aspect-ratio:1/1}.gallery .shot.empty.r2{aspect-ratio:4/5}.gallery .shot.empty.r3{aspect-ratio:2/3}
-.gallery .more{break-inside:avoid;margin:0 0 12px;display:flex;align-items:center;justify-content:center;gap:10px;aspect-ratio:4/3;background:var(--slate2);color:var(--text);text-decoration:none;font:400 1.4rem var(--serif);border:1px solid var(--line)}
+.gallery .more{margin:0;display:flex;align-items:center;justify-content:center;gap:10px;aspect-ratio:4/3;background:var(--slate2);color:var(--text);text-decoration:none;font:400 1.4rem var(--serif);border:1px solid var(--line)}
 .gallery .more:hover{background:var(--slate)}
 dialog#lb{border:0;background:transparent;padding:0;max-width:96vw;max-height:94vh}
 dialog#lb::backdrop{background:rgba(3,6,7,.92)}
@@ -359,3 +360,10 @@ body[data-page="tarjeta"]{background:radial-gradient(900px 520px at 50% -8%,#1f3
 .tc-share{text-align:center;margin-top:12px}
 .tc-full{text-align:center;margin:16px 0 0;font-size:.9rem}
 .tc-foot{text-align:center;color:var(--muted);font-size:.74rem;margin:22px 0 0}
+
+/* Si SITE.ocultarVacias = true, los recuadros sin foto no se muestran */
+.hide-empty .shot.empty{display:none}
+
+/* Interruptor ESP / ENG del encabezado: pequeño, vertical, misma altura que el botón Cotizar */
+header.site .lang{flex-direction:column;width:52px;height:42px}
+header.site .lang button{flex:1 1 0;min-width:0;min-height:0;width:100%;padding:0;font-size:.6rem;letter-spacing:.14em;line-height:1}

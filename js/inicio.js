@@ -17,6 +17,9 @@
     const name = p[1].split('/').pop();
     return `<figure class="shot r${i % 4}" data-label="${esc(L(SITE.categoriasFotos[p[0]]))} · ${esc(name)}"><img loading="lazy" src="${esc(p[1])}" alt="${esc(L(p[2]))}"></figure>`;
   }
+  function destHTML(p, i){
+    return `<figure class="shot" data-label="${esc(P('Destacada','Featured'))} ${i + 1} · ${esc(p[0].split('/').pop())}"><img loading="lazy" src="${esc(p[0])}" alt="${esc(L(p[1]))}"></figure>`;
+  }
   function bindShots(root){
     $$('.shot', root).forEach(f => {
       const img = $('img', f);
@@ -25,11 +28,19 @@
     });
   }
 
+  let galColsUsed = 0;
+  const galCols = () => { const w = window.innerWidth; return w >= 1000 ? 4 : w >= 640 ? 3 : 2; };
   function renderPort(){
     const keys = ['all', ...new Set(SITE.portafolio.map(p => p[0]))];
     $('#portChips').innerHTML = keys.map(k => `<button class="tab" type="button" data-c="${k}" aria-pressed="${k===catP}">${esc(k==='all' ? tx('port.all') : L(SITE.categoriasFotos[k]))}</button>`).join('');
     const list = SITE.portafolio.filter(p => catP === 'all' || p[0] === catP);
-    $('#gallery').innerHTML = list.map(shotHTML).join('') + `<a class="more" href="${esc(SITE.instagram)}" target="_blank" rel="noopener">${esc(tx('port.more'))} <span aria-hidden="true">→</span></a>`;
+    const items = list.map(shotHTML).concat([`<a class="more" href="${esc(SITE.instagram)}" target="_blank" rel="noopener">${esc(tx('port.more'))} <span aria-hidden="true">→</span></a>`]);
+    // Se reparten en columnas (4 en computadora, 3 en tablet, 2 en celular) para que siempre llenen todo el ancho
+    const n = Math.max(1, Math.min(galCols(), items.length));
+    galColsUsed = galCols();
+    const cols = Array.from({length: n}, () => []);
+    items.forEach((h, k) => cols[k % n].push(h));
+    $('#gallery').innerHTML = cols.map(c => `<div class="gcol">${c.join('')}</div>`).join('');
     bindShots($('#gallery'));
   }
 
@@ -175,6 +186,7 @@
     $('#qNext').addEventListener('click', () => $('#quotes').scrollBy({left:step(), behavior:'smooth'}));
     $('#quotes').addEventListener('scroll', updateQuoteArrows, {passive:true});
     window.addEventListener('resize', updateQuoteArrows);
+    window.addEventListener('resize', () => { if (galCols() !== galColsUsed) renderPort(); });
     $('#lbClose').addEventListener('click', () => $('#lb').close());
     $('#lb').addEventListener('click', e => { if (e.target === $('#lb')) $('#lb').close(); });
     $('#waForm').addEventListener('submit', e => {
@@ -200,7 +212,8 @@
   window.pageRender = function(){
     wire();
     $('#stats').innerHTML = SITE.stats.map(s => `<div><b>${esc(L(s[0]))}</b><span>${esc(L(s[1]))}</span></div>`).join('');
-    $('#strip').innerHTML = SITE.portafolio.slice(0, 8).map(shotHTML).join('');
+    $('#strip').innerHTML = SITE.destacadas.map(destHTML).join('');
+    document.body.classList.toggle('hide-empty', !!SITE.ocultarVacias);
     bindShots($('#strip'));
     updateStripArrows();
     renderPort();

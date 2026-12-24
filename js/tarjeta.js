@@ -41,10 +41,11 @@
       (SITE.resena ? linkBtn(SITE.resena, 'star', P('Déjanos una reseña', 'Leave us a review'), '', 'target="_blank" rel="noopener"') : '');
 
     $('#tcg').textContent = P('Portafolio', 'Portfolio');
-    $('#tcStrip').innerHTML = SITE.portafolio.slice(0, 8).map(p => {
-      const label = L(SITE.categoriasFotos[p[0]]) + ' · ' + p[1].split('/').pop();
-      return `<a class="shot" href="${base}#portafolio" data-label="${esc(label)}" aria-label="${esc(L(p[2]))}"><img loading="lazy" src="${esc(p[1])}" alt="${esc(L(p[2]))}" draggable="false"></a>`;
+    $('#tcStrip').innerHTML = SITE.destacadas.map((p, n) => {
+      const label = P('Destacada', 'Featured') + ' ' + (n + 1) + ' · ' + p[0].split('/').pop();
+      return `<a class="shot" href="${base}#portafolio" data-label="${esc(label)}" aria-label="${esc(L(p[1]))}"><img loading="lazy" src="${esc(p[0])}" alt="${esc(L(p[1]))}" draggable="false"></a>`;
     }).join('');
+    document.body.classList.toggle('hide-empty', !!SITE.ocultarVacias);
     $$('#tcStrip .shot').forEach(a => handleMissing($('img', a), a, 'empty'));
 
     $('#tcq').textContent = P('Comparte esta tarjeta', 'Share this card');

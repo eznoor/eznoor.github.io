@@ -55,7 +55,8 @@ Todo va en la carpeta `images`. Los nombres deben ser exactos:
 | `hero.jpg` | Foto de la portada. Vertical (4:5), por ejemplo 1400 × 1750 px. |
 | `david.jpg` | Tu foto de «Sobre mí». 800 × 1000 px. |
 | `og.jpg` | Imagen al compartir el enlace por WhatsApp o Facebook. 1200 × 630 px. |
-| `portafolio/…` | 4 fotos por categoría: `bodas-1.jpg` … `drone-4.jpg` (lista completa en `images/LEEME.txt`). |
+| `destacadas/…` | 8 fotos para el carrusel de arriba y la tarjeta: `destacada-1.jpg` … `destacada-8.jpg`. |
+| `portafolio/…` | 4 fotos por categoría, distintas a las destacadas: `bodas-1.jpg` … `drone-4.jpg` (lista completa en `images/LEEME.txt`). |
 
 Para subirlas a GitHub: abre la carpeta `images` del repositorio, toca **Add file → Upload files**,
 arrastra los archivos y la carpeta `portafolio`, y toca **Commit changes**. Para cambiar una foto,
