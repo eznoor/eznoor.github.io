@@ -2,15 +2,16 @@ FOTOS DEL SITIO
 ===============
 
 YA INCLUIDOS en esta carpeta: logo.png, favicon.png, david.jpg, og.jpg y qr-tarjeta.png.
-FALTAN: hero.jpg, las 8 fotos de "destacadas" y las 24 del "portafolio".
+FALTAN: hero.jpg y las fotos que aún no hayas subido (destacadas hasta 16, portafolio 24).
 
 ESTRUCTURA
 ----------
 images/
   logo.png  favicon.png  david.jpg  og.jpg  qr-tarjeta.png     (ya están)
   hero.jpg            Portada. Vertical (4:5), ej. 1400 x 1750 px, menos de 400 KB.
-  destacadas/         CARRUSEL con flechas de arriba y mini galería de la tarjeta. 8 fotos:
-                        destacada-1.jpg ... destacada-8.jpg
+  destacadas/         CARRUSEL con flechas de arriba (y las primeras 8 en la mini galería de la tarjeta).
+                      Recomendado: 12 a 16 fotos, para que la tira llene pantallas anchas:
+                        destacada-1.jpg ... destacada-16.jpg
                       Elige tus mejores fotos, de cualquier categoría. Se recortan en vertical (3:4).
   portafolio/         GALERÍA con filtros por categoría. 4 fotos por categoría, DISTINTAS a las destacadas:
                         bodas-1.jpg ... bodas-4.jpg
@@ -29,8 +30,7 @@ CÓMO EXPORTAR DESDE LIGHTROOM
 
 SI NO TIENES TODAS LAS FOTOS
 ----------------------------
-Mientras falte una foto, el sitio muestra un recuadro con rayas y el nombre del archivo.
-Cuando vayas a publicar y aún falten fotos, abre js/config.js y cambia
-  ocultarVacias: false   por   ocultarVacias: true
-y los recuadros vacíos dejan de mostrarse.
+Con ocultarVacias: true (valor actual en js/config.js) solo se muestran las fotos que subiste.
+Si una foto no aparece, revisa que el nombre sea exacto y termine en .jpg en minúsculas.
+Para ver recuadros con el nombre del archivo donde falte cada foto, cambia a ocultarVacias: false.
 También puedes quitar o agregar filas en las listas "destacadas" y "portafolio" de js/config.js.

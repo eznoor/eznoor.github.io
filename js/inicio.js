@@ -24,6 +24,7 @@
     $$('.shot', root).forEach(f => {
       const img = $('img', f);
       handleMissing(img, f, 'empty');
+      img.addEventListener('error', () => setTimeout(updateStripArrows, 0));
       f.addEventListener('click', () => { if (f.classList.contains('empty')) return; $('#lbImg').src = img.currentSrc || img.src; $('#lbImg').alt = img.alt; $('#lb').showModal(); });
     });
   }
@@ -166,8 +167,14 @@
   }
   function updateStripArrows(){
     const s = $('#strip'); if (!s) return;
-    $('#prev').disabled = s.scrollLeft < 8;
-    $('#next').disabled = s.scrollLeft + s.clientWidth >= s.scrollWidth - 8;
+    const box = s.parentNode;
+    const fits = s.scrollWidth <= s.clientWidth + 4;      // todas las fotos caben: no hacen falta flechas
+    const atStart = s.scrollLeft < 8, atEnd = s.scrollLeft + s.clientWidth >= s.scrollWidth - 8;
+    box.classList.toggle('no-scroll', fits);
+    box.classList.toggle('at-start', atStart);
+    box.classList.toggle('at-end', atEnd);
+    s.classList.toggle('fits', fits);
+    $('#prev').disabled = atStart; $('#next').disabled = atEnd;
   }
 
   function wire(){
@@ -175,6 +182,7 @@
     enableDrag($('#strip')); enableDrag($('#quotes'));
     $('#strip').addEventListener('scroll', updateStripArrows, {passive:true});
     window.addEventListener('resize', updateStripArrows);
+    window.addEventListener('load', updateStripArrows);
     handleMissing($('#heroPhoto img'), $('#heroPhoto'), 'empty');
     handleMissing($('#portrait img'), $('#portrait'), 'empty');
     $('#portChips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { catP = b.dataset.c; renderPort(); } });
@@ -214,6 +222,7 @@
     $('#stats').innerHTML = SITE.stats.map(s => `<div><b>${esc(L(s[0]))}</b><span>${esc(L(s[1]))}</span></div>`).join('');
     $('#strip').innerHTML = SITE.destacadas.map(destHTML).join('');
     document.body.classList.toggle('hide-empty', !!SITE.ocultarVacias);
+    document.body.classList.toggle('arrows-box', SITE.estiloFlechas === 'cuadro');
     bindShots($('#strip'));
     updateStripArrows();
     renderPort();

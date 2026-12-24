@@ -81,12 +81,15 @@ const SITE = {
     {cat:'medida', custom:true}
   ],
 
-  /* Ocultar recuadros vacíos: déjalo en false mientras armas el sitio (verás dónde falta cada foto).
-     Cuando vayas a publicar y te falten fotos, ponlo en true y los recuadros vacíos no se muestran. */
-  ocultarVacias: false,
+  /* Ocultar recuadros vacíos: en true solo se muestran las fotos que subiste (recomendado con el sitio publicado).
+     Ponlo en false si quieres ver un recuadro con el nombre del archivo donde falte cada foto. */
+  ocultarVacias: true,
+
+  /* Flechas del carrusel: 'simple' = solo el símbolo < > en blanco sobre la sombra; 'cuadro' = el símbolo dentro de un cuadro pequeño. */
+  estiloFlechas: 'simple',
 
   /* FOTOS DESTACADAS: el carrusel con flechas de arriba y la mini galería de la tarjeta.
-     Son 8 fotos propias (no se repiten en el portafolio). Carpeta: images/destacadas/
+     Hay espacio para 16 fotos propias (no se repiten en el portafolio); si subes menos, se muestran solo las que existan. Carpeta: images/destacadas/
      Formato: [archivo, [descripción es, descripción en]] */
   destacadas: [
     ['images/destacadas/destacada-1.jpg',['Fotografía destacada 1','Featured photograph 1']],
@@ -96,7 +99,15 @@ const SITE = {
     ['images/destacadas/destacada-5.jpg',['Fotografía destacada 5','Featured photograph 5']],
     ['images/destacadas/destacada-6.jpg',['Fotografía destacada 6','Featured photograph 6']],
     ['images/destacadas/destacada-7.jpg',['Fotografía destacada 7','Featured photograph 7']],
-    ['images/destacadas/destacada-8.jpg',['Fotografía destacada 8','Featured photograph 8']]
+    ['images/destacadas/destacada-8.jpg',['Fotografía destacada 8','Featured photograph 8']],
+    ['images/destacadas/destacada-9.jpg',['Fotografía destacada 9','Featured photograph 9']],
+    ['images/destacadas/destacada-10.jpg',['Fotografía destacada 10','Featured photograph 10']],
+    ['images/destacadas/destacada-11.jpg',['Fotografía destacada 11','Featured photograph 11']],
+    ['images/destacadas/destacada-12.jpg',['Fotografía destacada 12','Featured photograph 12']],
+    ['images/destacadas/destacada-13.jpg',['Fotografía destacada 13','Featured photograph 13']],
+    ['images/destacadas/destacada-14.jpg',['Fotografía destacada 14','Featured photograph 14']],
+    ['images/destacadas/destacada-15.jpg',['Fotografía destacada 15','Featured photograph 15']],
+    ['images/destacadas/destacada-16.jpg',['Fotografía destacada 16','Featured photograph 16']]
   ],
 
   categoriasFotos: {

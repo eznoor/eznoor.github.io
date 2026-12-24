@@ -41,7 +41,7 @@
       (SITE.resena ? linkBtn(SITE.resena, 'star', P('Déjanos una reseña', 'Leave us a review'), '', 'target="_blank" rel="noopener"') : '');
 
     $('#tcg').textContent = P('Portafolio', 'Portfolio');
-    $('#tcStrip').innerHTML = SITE.destacadas.map((p, n) => {
+    $('#tcStrip').innerHTML = SITE.destacadas.slice(0, 8).map((p, n) => {
       const label = P('Destacada', 'Featured') + ' ' + (n + 1) + ' · ' + p[0].split('/').pop();
       return `<a class="shot" href="${base}#portafolio" data-label="${esc(label)}" aria-label="${esc(L(p[1]))}"><img loading="lazy" src="${esc(p[0])}" alt="${esc(L(p[1]))}" draggable="false"></a>`;
     }).join('');
