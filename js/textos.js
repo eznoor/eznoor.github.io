@@ -41,7 +41,9 @@ const TX = {
   'strip.next': ['Fotos siguientes', 'Next photos'],
   'port.title': ['Portafolio', 'Portfolio'],
   'port.all': ['Todas', 'All'],
-  'port.more': ['Ver más', 'See more'],
+  'port.more': ['Ver en Instagram', 'See on Instagram'],
+  'port.expand': ['Ver más', 'See more'],
+  'port.collapse': ['Ver menos', 'See less'],
   'port.filter': ['Filtrar portafolio', 'Filter portfolio'],
   'lb.close': ['Cerrar', 'Close'],
 
@@ -76,6 +78,7 @@ const TX = {
   /* Reservar */
   'book.title': ['Cómo<br>reservar', 'How to<br>book'],
   'book.s1t': ['Escríbenos', 'Message us'],
+  'book.s1.btn': ['Pedir mi cotización', 'Request my quote'],
   'book.s1': ['Cuéntanos qué evento es, la fecha, la hora y el lugar. Te respondemos con una cotización a tu medida.', 'Tell us about your event: date, time and place. We’ll reply with a quote made for you.'],
   'book.s2t': ['Aparta tu fecha', 'Secure your date'],
   'book.s3t': ['Recibe tus fotos', 'Get your photos'],
@@ -105,7 +108,7 @@ const TX = {
 
   /* Contacto */
   'contact.title': ['Hablemos de<br>tu evento', 'Let’s talk<br>about your event'],
-  'contact.lede': ['Llena el formulario y se abrirá WhatsApp con tu mensaje listo para enviar. También puedes escribirnos directamente.', 'Fill in the form and WhatsApp will open with your message ready to send. You can also message us directly.'],
+  'contact.lede': ['Elige cómo prefieres: el formulario completo para recibir una cotización detallada, o un mensaje rápido por WhatsApp.', 'Choose what suits you: the full form for a detailed quote, or a quick WhatsApp message.'],
   'contact.full': ['Formulario de cotización completo', 'Full quote form'],
   'contact.form': ['Pide tu cotización', 'Request your quote'],
   'contact.name': ['Tu nombre', 'Your name'],

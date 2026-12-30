@@ -76,7 +76,7 @@ function renderChrome(){
     <div class="hright">
       <nav class="main" id="nav" aria-label="${esc(P('Principal','Main'))}">
         ${nav.map(n => `<a href="${n[1]}"${document.body.dataset.page===n[2] ? ' aria-current="page"' : ''}>${esc(tx(n[0]))}</a>`).join('')}
-        <a class="btn small" href="${wa(tx('wa.generic'))}" target="_blank" rel="noopener">${esc(tx('nav.quote'))}</a>
+        <a class="btn small" href="${SITE.formulario || (base + '#contacto')}"${SITE.formulario ? ' target="_blank" rel="noopener"' : ''}>${esc(tx('nav.quote'))}</a>
       </nav>
       <div class="lang" role="group" aria-label="Idioma / Language">
         <button type="button" data-l="es" aria-pressed="${LANG==='es'}">ESP</button>

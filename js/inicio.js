@@ -43,6 +43,12 @@
     items.forEach((h, k) => cols[k % n].push(h));
     $('#gallery').innerHTML = cols.map(c => `<div class="gcol">${c.join('')}</div>`).join('');
     bindShots($('#gallery'));
+    // En "Todas" la galería se corta a la mitad con un degradado y un botón "Ver más"
+    const wrap = $('#galWrap'), collapse = catP === 'all' && items.length > 8;
+    wrap.classList.toggle('collapsed', collapse);
+    wrap.classList.toggle('expanded', false);
+    wrap.classList.toggle('no-toggle', !collapse);
+    $('#galToggle').textContent = tx('port.expand');
   }
 
   function renderQuotes(){
@@ -77,10 +83,16 @@
       </article>`;
     }).join('');
     bindForm();
+    $('#pkgs').scrollLeft = 0;
   }
 
   /* Botones del formulario de Google: si aún no pegaste el enlace en config.js, llevan a Contacto */
-  function bindForm(){ $$('.formbtn').forEach(a => { a.href = SITE.formulario || '#contacto'; }); }
+  function bindForm(){
+    $$('.formbtn').forEach(a => {
+      a.href = SITE.formulario || '#contacto';
+      if (SITE.formulario) { a.target = '_blank'; a.rel = 'noopener'; } else { a.removeAttribute('target'); a.removeAttribute('rel'); }
+    });
+  }
 
   function renderBook(){
     const plazo = L(SITE.plazoEntrega);
@@ -185,6 +197,12 @@
     window.addEventListener('load', updateStripArrows);
     handleMissing($('#heroPhoto img'), $('#heroPhoto'), 'empty');
     handleMissing($('#portrait img'), $('#portrait'), 'empty');
+    $('#galToggle').addEventListener('click', () => {
+      const w = $('#galWrap'), wasCollapsed = w.classList.contains('collapsed');
+      w.classList.toggle('collapsed', !wasCollapsed); w.classList.toggle('expanded', wasCollapsed);
+      $('#galToggle').textContent = tx(wasCollapsed ? 'port.collapse' : 'port.expand');
+      if (!wasCollapsed) $('#portafolio').scrollIntoView({behavior: 'smooth', block: 'start'});
+    });
     $('#portChips').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { catP = b.dataset.c; renderPort(); } });
     $('#pkgChips').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { catK = b.dataset.k; renderPkgs(); } });
     $('#prev').addEventListener('click', () => $('#strip').scrollBy({left:-300, behavior:'smooth'}));
