@@ -88,6 +88,13 @@ const SITE = {
   /* Flechas del carrusel: 'simple' = solo el símbolo < > en blanco sobre la sombra; 'cuadro' = el símbolo dentro de un cuadro pequeño. */
   estiloFlechas: 'simple',
 
+  /* Botón flotante de WhatsApp: efecto de cámara (destello y sonido de obturador al tocarlo o pasar el mouse).
+     Pon false para quitar solo el sonido. */
+  sonidoCamara: true,
+
+  /* Sonido también al pasar el mouse por el botón (false = solo suena al hacer clic o tocar). */
+  sonidoAlPasarMouse: false,
+
   /* FOTOS DESTACADAS: el carrusel con flechas de arriba y la mini galería de la tarjeta.
      Hay espacio para 16 fotos propias (no se repiten en el portafolio); si subes menos, se muestran solo las que existan. Carpeta: images/destacadas/
      Formato: [archivo, [descripción es, descripción en]] */

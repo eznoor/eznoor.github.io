@@ -41,7 +41,7 @@ const TX = {
   'strip.next': ['Fotos siguientes', 'Next photos'],
   'port.title': ['Portafolio', 'Portfolio'],
   'port.all': ['Todas', 'All'],
-  'port.more': ['Ver en Instagram', 'See on Instagram'],
+  'port.more': ['Ver más', 'See more'],
   'port.expand': ['Ver más', 'See more'],
   'port.collapse': ['Ver menos', 'See less'],
   'port.filter': ['Filtrar portafolio', 'Filter portfolio'],
@@ -104,15 +104,16 @@ const TX = {
   'me.alt': ['David Benavides, fotógrafo y fundador de Eznoor', 'David Benavides, photographer and founder of Eznoor'],
 
   /* Preguntas */
-  'faq.title': ['Preguntas<br>frecuentes', 'Frequently<br>asked questions'],
+  'faq.title': ['Preguntas <br>frecuentes', 'Frequently <br>asked questions'],
 
   /* Contacto */
-  'contact.title': ['Hablemos de<br>tu evento', 'Let’s talk<br>about your event'],
+  'contact.title': ['Hablemos de<br>tu <a class="h-link formbtn" href="#contacto" aria-label="Abrir el formulario de cotización completo">evento</a>', 'Let’s talk<br>about your <a class="h-link formbtn" href="#contacto" aria-label="Open the full quote form">event</a>'],
   'contact.lede': ['Elige cómo prefieres: el formulario completo para recibir una cotización detallada, o un mensaje rápido por WhatsApp.', 'Choose what suits you: the full form for a detailed quote, or a quick WhatsApp message.'],
   'contact.full': ['Formulario de cotización completo', 'Full quote form'],
   'contact.form': ['Pide tu cotización', 'Request your quote'],
   'contact.name': ['Tu nombre', 'Your name'],
   'contact.type': ['¿Qué necesitas?', 'What do you need?'],
+  'contact.typeph': ['Escoge tu evento (Boda, XV…)', 'Choose your event (Wedding…)'],
   'contact.date': ['Fecha del evento (si ya la tienes)', 'Event date (if you have it)'],
   'contact.place': ['Lugar o zona', 'Place or area'],
   'contact.ph': ['Por ejemplo, Cartago', 'For example, Cartago'],

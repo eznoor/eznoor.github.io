@@ -29,13 +29,154 @@
     });
   }
 
+  let edgePort, edgePkgTabs, edgePkgs;
+  const CHEV = {l:'<path d="M15 5l-7 7 7 7"/>', r:'<path d="M9 5l7 7-7 7"/>'};
+  /* Flechas sobre una sombra a los lados (solo en celular) para filas que se deslizan */
+  function addEdges(el, cls){
+    const box = document.createElement('div'); box.className = 'edge-box ' + (cls || '');
+    el.parentNode.insertBefore(box, el); box.appendChild(el);
+    box.insertAdjacentHTML('beforeend',
+      '<span class="efade l" aria-hidden="true"></span><span class="efade r" aria-hidden="true"></span>' +
+      '<button type="button" class="enav prev"><svg viewBox="0 0 24 24" aria-hidden="true">' + CHEV.l + '</svg></button>' +
+      '<button type="button" class="enav next"><svg viewBox="0 0 24 24" aria-hidden="true">' + CHEV.r + '</svg></button>');
+    const upd = () => {
+      box.classList.toggle('no-scroll', el.scrollWidth <= el.clientWidth + 4);
+      box.classList.toggle('at-start', el.scrollLeft < 8);
+      box.classList.toggle('at-end', el.scrollLeft + el.clientWidth >= el.scrollWidth - 8);
+      box.querySelector('.prev').setAttribute('aria-label', P('Anterior', 'Previous'));
+      box.querySelector('.next').setAttribute('aria-label', P('Siguiente', 'Next'));
+    };
+    box.querySelector('.prev').addEventListener('click', () => el.scrollBy({left: -el.clientWidth * .6, behavior: 'smooth'}));
+    box.querySelector('.next').addEventListener('click', () => el.scrollBy({left: el.clientWidth * .6, behavior: 'smooth'}));
+    el.addEventListener('scroll', upd, {passive: true}); window.addEventListener('resize', upd);
+    upd(); return upd;
+  }
+  /* En el celular, la tarjeta más elegida (la popular) queda en el centro */
+  function centerPkgs(){
+    const box = $('#pkgs'); if (!box) return;
+    if (box.scrollWidth <= box.clientWidth + 4) { box.scrollLeft = 0; return; }
+    const cards = [...box.children];
+    const pop = cards.find(c => c.classList.contains('pop')) || cards[Math.floor((cards.length - 1) / 2)];
+    if (pop) box.scrollLeft = pop.offsetLeft - (box.clientWidth - pop.offsetWidth) / 2;
+  }
+  /* Sonido de obturador sintetizado. Los navegadores solo dejan sonar el audio después de que la persona
+     toca o hace clic en algo; por eso, al pasar el mouse, suena únicamente si ya hubo alguna interacción. */
+  const audio = {ac: null, buf: null};
+  /* Se crea el audio y se decodifica el sonido elegido en cuanto carga la página (queda en pausa hasta la primera interacción) */
+  function prepareAudio(){
+    if (audio.ac || SITE.sonidoCamara === false) return;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    try {
+      audio.ac = new AC();
+      const b64 = (window.SONIDOS || {}).real; if (!b64) return;
+      const bin = atob(b64), bytes = new Uint8Array(bin.length);
+      for (let k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+      audio.ac.decodeAudioData(bytes.buffer, buf => { audio.buf = buf; }, () => {});
+    } catch (e) {}
+  }
+  function unlockAudio(){
+    prepareAudio();
+    if (audio.ac && audio.ac.state === 'suspended') audio.ac.resume();
+  }
+  function shutter(vol){
+    if (SITE.sonidoCamara === false) return;
+    const ac = audio.ac; if (!ac || !audio.buf || ac.state !== 'running') return;
+    try {
+      const s = ac.createBufferSource(); s.buffer = audio.buf;
+      const g = ac.createGain(); g.gain.value = vol || 1;
+      s.connect(g); g.connect(ac.destination); s.start();
+    } catch (e) {}
+  }
+  /* Detalle escondido del botón flotante:
+     - entre "Por qué Eznoor" y "Cómo reservar" el logo es una cámara; fuera de ahí, WhatsApp
+     - al pasar el mouse se voltea al otro logo, con un destello en el ícono (sin sonido, salvo que sonidoAlPasarMouse sea true)
+     - al tocarlo (en cualquier modo): destello, sonido de obturador y luego abre WhatsApp */
+  function initEgg(){
+    const fab = $('#fab'); if (!fab || !$('#por-que') || !$('#reservar')) return;
+    let zoneCam = false, flip = false, shown = false, lastHover = 0;
+    prepareAudio();
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const flashEl = document.createElement('div'); flashEl.className = 'flash'; flashEl.setAttribute('aria-hidden', 'true'); document.body.appendChild(flashEl);
+    const bubble = document.createElement('div'); bubble.className = 'fab-bubble'; bubble.setAttribute('aria-hidden', 'true'); document.body.appendChild(bubble);
+    const flash = () => { if (reduce) return; flashEl.classList.remove('go'); void flashEl.offsetWidth; flashEl.classList.add('go'); };
+    const snap = () => { if (reduce) return; fab.classList.remove('snap'); void fab.offsetWidth; fab.classList.add('snap'); };
+    const say = t => { bubble.textContent = t; bubble.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => bubble.classList.remove('on'), 2300); };
+    const apply = () => fab.classList.toggle('cam', zoneCam !== flip);
+    const setZone = on => {
+      if (on === zoneCam) return; zoneCam = on; apply();
+      if (on && !shown) { shown = true; flash(); say(P('¡Sonríe! 📸', 'Say cheese! 📸')); }
+    };
+    const inZone = () => { const y = window.scrollY + window.innerHeight * .6; return y >= $('#por-que').offsetTop && y < $('#reservar').offsetTop; };
+    let tick = false;
+    const onScroll = () => { if (tick) return; tick = true; requestAnimationFrame(() => { tick = false; setZone(inZone()); }); };
+    window.addEventListener('scroll', onScroll, {passive: true}); window.addEventListener('resize', onScroll); onScroll();
+    // el navegador exige una interacción previa para permitir audio
+    ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, unlockAudio, {capture: true, passive: true}));
+    // pasar el mouse: se voltea al otro logo con destello y clic suave
+    fab.addEventListener('pointerenter', e => {
+      if (e.pointerType !== 'mouse') return;
+      flip = true; apply();
+      const now = Date.now();
+      if (now - lastHover > 900) { lastHover = now; snap(); if (SITE.sonidoAlPasarMouse) shutter(.45); }
+    });
+    fab.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; flip = false; apply(); });
+    // tocar: destello, obturador y luego WhatsApp
+    fab.addEventListener('click', e => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault(); unlockAudio(); flash(); snap(); shutter(1);
+      say(P('¡Clic! Abriendo WhatsApp…', 'Click! Opening WhatsApp…'));
+      // espera a que termine casi todo el sonido antes de abrir WhatsApp
+      const wait = Math.max(550, Math.min(800, (audio.buf ? audio.buf.duration * 1000 : 0) + 60));
+      setTimeout(() => {
+        const w = window.open(fab.href, '_blank');
+        if (w) { try { w.opener = null; } catch (x) {} } else { location.href = fab.href; }
+      }, wait);
+    });
+  }
+
   let galColsUsed = 0;
   const galCols = () => { const w = window.innerWidth; return w >= 1000 ? 4 : w >= 640 ? 3 : 2; };
+  const moreHTML = () => `<a class="more" href="${esc(SITE.instagram)}" target="_blank" rel="noopener">${esc(tx('port.more'))} <span aria-hidden="true">→</span></a>`;
+  let placeT;
+  const schedulePlace = () => { cancelAnimationFrame(placeT); placeT = requestAnimationFrame(placeMore); };
+  /* "Ver más" va debajo de la columna más corta y se estira hasta la altura de la foto más larga */
+  function placeMore(){
+    const g = $('#gallery'); if (!g) return;
+    const cols = [...g.querySelectorAll('.gcol')]; if (!cols.length) return;
+    const old = g.querySelector('.more'); if (old) old.remove();
+    const tmp = document.createElement('div'); tmp.innerHTML = moreHTML(); const more = tmp.firstElementChild;
+    const hs = cols.map(c => c.offsetHeight), max = Math.max(...hs), k = hs.indexOf(Math.min(...hs));
+    cols[k].appendChild(more);
+    more.style.aspectRatio = 'auto'; more.style.height = Math.max(max - hs[k] - 12, 72) + 'px';
+  }
+  /* Celular: el título FOTO/GRAFÍA se ajusta para cubrir todo el ancho del texto */
+  function fitHero(){
+    const h = $('#h1'), box = $('.hero-text'); if (!h || !box) return;
+    h.style.fontSize = '';
+    if (window.innerWidth > 760) return;
+    try {
+      const t1 = h.querySelector('[data-i="hero.t1"]'), t2 = h.querySelector('i'); if (!t1 || !t2) return;
+      const rw = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect().width; };
+      const fs = parseFloat(getComputedStyle(h).fontSize), natural = Math.max(rw(t1), rw(t2) + .7 * fs);
+      const target = box.clientWidth * .97;
+      if (natural > 0 && target > 0) h.style.fontSize = Math.min(fs * target / natural, 104).toFixed(1) + 'px';
+    } catch (e) {}
+  }
+  /* Celular: la tarjeta de precios que queda al centro se ve más grande */
+  function updatePkgFocus(){
+    const box = $('#pkgs'); if (!box) return;
+    const mid = box.scrollLeft + box.clientWidth / 2;
+    [...box.children].forEach(c => {
+      const d = Math.min(1, Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid) / (c.offsetWidth * .8));
+      c.style.setProperty('--c', (1 - d).toFixed(3));
+    });
+  }
+
   function renderPort(){
     const keys = ['all', ...new Set(SITE.portafolio.map(p => p[0]))];
     $('#portChips').innerHTML = keys.map(k => `<button class="tab" type="button" data-c="${k}" aria-pressed="${k===catP}">${esc(k==='all' ? tx('port.all') : L(SITE.categoriasFotos[k]))}</button>`).join('');
     const list = SITE.portafolio.filter(p => catP === 'all' || p[0] === catP);
-    const items = list.map(shotHTML).concat([`<a class="more" href="${esc(SITE.instagram)}" target="_blank" rel="noopener">${esc(tx('port.more'))} <span aria-hidden="true">→</span></a>`]);
+    const items = list.map(shotHTML);
     // Se reparten en columnas (4 en computadora, 3 en tablet, 2 en celular) para que siempre llenen todo el ancho
     const n = Math.max(1, Math.min(galCols(), items.length));
     galColsUsed = galCols();
@@ -43,12 +184,15 @@
     items.forEach((h, k) => cols[k % n].push(h));
     $('#gallery').innerHTML = cols.map(c => `<div class="gcol">${c.join('')}</div>`).join('');
     bindShots($('#gallery'));
+    placeMore();
+    $$('#gallery img').forEach(im => { im.addEventListener('load', schedulePlace, {once: true}); im.addEventListener('error', schedulePlace, {once: true}); });
     // En "Todas" la galería se corta a la mitad con un degradado y un botón "Ver más"
     const wrap = $('#galWrap'), collapse = catP === 'all' && items.length > 8;
     wrap.classList.toggle('collapsed', collapse);
     wrap.classList.toggle('expanded', false);
     wrap.classList.toggle('no-toggle', !collapse);
     $('#galToggle').textContent = tx('port.expand');
+    if (edgePort) edgePort();
   }
 
   function renderQuotes(){
@@ -83,7 +227,8 @@
       </article>`;
     }).join('');
     bindForm();
-    $('#pkgs').scrollLeft = 0;
+    centerPkgs(); updatePkgFocus();
+    if (edgePkgTabs) edgePkgTabs(); if (edgePkgs) edgePkgs();
   }
 
   /* Botones del formulario de Google: si aún no pegaste el enlace en config.js, llevan a Contacto */
@@ -146,17 +291,28 @@
     $('#faq').innerHTML = `<div class="col">${f.slice(0, mid).map(item).join('')}</div><div class="col">${f.slice(mid).map(item).join('')}</div>`;
   }
 
+  /* El ícono del tipo de evento cambia según lo que escoja la persona */
+  const TIPO_IC = ['rings', 'crown', 'gift', 'building', 'camera', 'box', 'video', 'sparkle'];
+  function setTipoIcon(){
+    const sel = $('#f-tipo'), box = $('#tipoIc'); if (!sel || !box) return;
+    const name = sel.selectedIndex > 0 ? TIPO_IC[sel.selectedIndex - 1] : 'sparkle';
+    if (box.dataset.ic === name && box.innerHTML) return;
+    box.dataset.ic = name; box.innerHTML = ico(name);
+    box.classList.remove('pop'); void box.offsetWidth; box.classList.add('pop');
+  }
   function renderContact(){
     $('#links').innerHTML = `
       <li>${ico('whatsapp')}<b>WhatsApp</b> <a target="_blank" rel="noopener" href="${wa(tx('wa.generic'))}">${esc(SITE.whatsappVisible)}</a></li>
       <li>${ico('mail')}<b>${esc(tx('contact.email'))}</b> <a href="mailto:${esc(SITE.correo)}">${esc(SITE.correo)}</a></li>
-      <li>${ico('instagram')}<b>Instagram</b> <a target="_blank" rel="noopener" href="${esc(SITE.instagram)}">${esc(SITE.instagram.replace('https://','').replace(/\/$/,''))}</a></li>
+      <li>${ico('instagram')}<b>Instagram</b> <a target="_blank" rel="noopener" href="${esc(SITE.instagram)}">@${esc(SITE.instagram.replace(/\/$/,'').split('/').pop())}</a></li>
       <li>${ico('facebook')}<b>Facebook</b> <a target="_blank" rel="noopener" href="${esc(SITE.facebook)}">Eznoor</a></li>
       <li>${ico('pin')}<b>${esc(tx('contact.where'))}</b><span class="v">${esc(L(SITE.ubicacion))} · ${esc(tx('contact.cover'))}</span></li>`;
     const sel = $('#f-tipo'), keep = sel.selectedIndex;
     const tipos = [['Boda','Wedding'],['XV años','XV'],['Cumpleaños, bautizo o baby shower','Birthday, baptism or baby shower'],['Evento corporativo','Corporate event'],['Sesión de fotos','Photo session'],['Fotografía de producto','Product photography'],['Video o drone','Video or drone'],['Otro','Other']];
-    sel.innerHTML = tipos.map(t => `<option>${esc(P(t[0], t[1]))}</option>`).join('');
+    sel.innerHTML = `<option value="" disabled>${esc(tx('contact.typeph'))}</option>` + tipos.map(t => `<option>${esc(P(t[0], t[1]))}</option>`).join('');
     sel.selectedIndex = keep > 0 ? keep : 0;
+    $$('.fld .fi[data-ic]').forEach(s => { if (s.id !== 'tipoIc') s.innerHTML = ico(s.dataset.ic); });
+    setTipoIcon();
   }
 
   /* Arrastrar con el mouse (en pantallas táctiles se desliza con el dedo) */
@@ -192,6 +348,14 @@
   function wire(){
     if (wired) return; wired = true;
     enableDrag($('#strip')); enableDrag($('#quotes'));
+    edgePort = addEdges($('#portChips'), 'tabs-box'); edgePkgTabs = addEdges($('#pkgChips'), 'tabs-box'); edgePkgs = addEdges($('#pkgs'), 'pkgs-box');
+    const faqOpen = () => { const s = $('#preguntas'), open = !s.classList.contains('faq-open'); s.classList.toggle('faq-open', open); $('#faqToggle').setAttribute('aria-expanded', String(open)); };
+    $('#faqHead').addEventListener('click', e => { if (window.innerWidth <= 760) faqOpen(); });
+    $('#pkgs').addEventListener('scroll', updatePkgFocus, {passive: true});
+    let rsT; window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(() => { fitHero(); updatePkgFocus(); schedulePlace(); }, 120); });
+    window.addEventListener('load', () => { fitHero(); schedulePlace(); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHero(); schedulePlace(); });
+    initEgg();
     $('#strip').addEventListener('scroll', updateStripArrows, {passive:true});
     window.addEventListener('resize', updateStripArrows);
     window.addEventListener('load', updateStripArrows);
@@ -215,6 +379,7 @@
     window.addEventListener('resize', () => { if (galCols() !== galColsUsed) renderPort(); });
     $('#lbClose').addEventListener('click', () => $('#lb').close());
     $('#lb').addEventListener('click', e => { if (e.target === $('#lb')) $('#lb').close(); });
+    $('#f-tipo').addEventListener('change', setTipoIcon);
     $('#waForm').addEventListener('submit', e => {
       e.preventDefault();
       const f = e.target, v = n => f.elements[n].value.trim();
@@ -251,6 +416,7 @@
     renderFaq();
     renderContact();
     bindForm();
+    fitHero();
     $('#nameLink').href = LINKS.nombre;
     $('#rail').innerHTML = redes().map(r => `<a href="${esc(r[2])}" target="_blank" rel="noopener" aria-label="${esc(r[1])}">${ico(r[0])}</a>`).join('');
   };
