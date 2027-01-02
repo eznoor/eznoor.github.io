@@ -19,7 +19,7 @@ const SITE = {
   instagram: 'https://instagram.com/eznoor_/',
   facebook: 'https://www.facebook.com/EZN00R',
   flickr: 'https://www.flickr.com/photos/158588474@N05/',
-  formulario: 'https://docs.google.com/forms/d/1YQNiMasyUqL9nbd90fY9whw_MqMup7F6TguEpzHBKz4/viewform',   // enlace para responder el formulario (no el de edición)
+  formulario: 'https://docs.google.com/forms/d/e/1FAIpQLSdNxPC6dzujX4dAv4LveiS9JJDLp1I6NwXjg7krl2TnB_aevw/viewform',   // enlace para responder el formulario (no el de edición)
   resena: '',                            // enlace para dejar una reseña en Google (déjalo vacío hasta tenerlo)
   reservaPct: 50,                        // porcentaje de la reserva
   horasVigencia: 48,                     // horas que se guarda la fecha sin pago
