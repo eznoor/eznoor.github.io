@@ -46,32 +46,32 @@ const SITE = {
   },
   /* Paquetes: price en colones; pop = destacado; dur = duración; fotos = fotos editadas */
   paquetes: [
-    {cat:'bodas', n:['Boda íntima','Intimate wedding'], price:115000, dur:['3 horas','3 hours'], fotos:'150', video:'—',
+    {cat:'bodas', n:['Boda íntima','Intimate wedding'], price:115000, dur:['3 horas','3 hours'], fotos:'100', video:'—',
       inc:[['Retratos de la pareja','Couple portraits'], NUBE]},
-    {cat:'bodas', n:['Boda clásica','Classic wedding'], price:180000, dur:['4 horas','4 hours'], fotos:'300', video:'—', pop:true,
+    {cat:'bodas', n:['Boda clásica','Classic wedding'], price:180000, dur:['4 horas','4 hours'], fotos:'180', video:'—', pop:true,
       inc:[['Ceremonia y recepción','Ceremony and reception'], NUBE]},
-    {cat:'bodas', n:['Boda completa','Complete wedding'], price:210000, dur:['5 horas','5 hours'], fotos:'400', video:'—',
+    {cat:'bodas', n:['Boda completa','Complete wedding'], price:210000, dur:['5 horas','5 hours'], fotos:'250', video:'—',
       inc:[['Preparativos, ceremonia y recepción','Getting ready, ceremony and reception'], ['Video y tomas aéreas (con drone*) como extra','Video and aerial footage (with drone*) as extras'], NUBE]},
 
-    {cat:'xv', n:['XV años · Esencial','XV · Essential'], price:85000, dur:['2 horas','2 hours'], fotos:'100', video:'—',
+    {cat:'xv', n:['XV años · Esencial','XV · Essential'], price:85000, dur:['2 horas','2 hours'], fotos:'60', video:'—',
       inc:[['Vals y momentos clave','Waltz and key moments'], NUBE]},
-    {cat:'xv', n:['XV años · Clásico','XV · Classic'], price:120000, dur:['3 horas','3 hours'], fotos:'200', video:'—', pop:true,
+    {cat:'xv', n:['XV años · Clásico','XV · Classic'], price:120000, dur:['3 horas','3 hours'], fotos:'120', video:'—', pop:true,
       inc:[['Ceremonia, vals y fiesta','Ceremony, waltz and party'], NUBE]},
-    {cat:'xv', n:['XV años · Completo','XV · Complete'], price:205000, dur:['5 horas','5 hours'], fotos:'350', video:'—',
+    {cat:'xv', n:['XV años · Completo','XV · Complete'], price:205000, dur:['5 horas','5 hours'], fotos:'220', video:'—',
       inc:[['Preparativos, ceremonia, vals y fiesta','Getting ready, ceremony, waltz and party'], ['Video y tomas aéreas (con drone*) como extra','Video and aerial footage (with drone*) as extras'], NUBE]},
 
-    {cat:'eventos', n:['Evento esencial','Essential event'], price:70000, dur:['2 horas','2 hours'], fotos:'100', video:'—',
+    {cat:'eventos', n:['Evento esencial','Essential event'], price:70000, dur:['2 horas','2 hours'], fotos:'60', video:'—',
       inc:[['Cumpleaños, bautizo o baby shower','Birthday, baptism or baby shower'], NUBE]},
-    {cat:'eventos', n:['Evento estándar','Standard event'], price:155000, dur:['3 horas','3 hours'], fotos:'160', video:['3 reels verticales','3 vertical reels'], pop:true,
+    {cat:'eventos', n:['Evento estándar','Standard event'], price:155000, dur:['3 horas','3 hours'], fotos:'100', video:['3 reels verticales','3 vertical reels'], pop:true,
       inc:[['Segundo fotógrafo 1 hora','Second photographer, 1 hour'], NUBE]},
-    {cat:'eventos', n:['Evento completo','Complete event'], price:215000, dur:['4 horas','4 hours'], fotos:'220', video:['3 reels verticales','3 vertical reels'],
+    {cat:'eventos', n:['Evento completo','Complete event'], price:215000, dur:['4 horas','4 hours'], fotos:'150', video:['3 reels verticales','3 vertical reels'],
       inc:[['Segundo fotógrafo 1 hora','Second photographer, 1 hour'], ['Tomas aéreas (con drone*)','Aerial footage (with drone*)'], NUBE]},
 
-    {cat:'sesiones', n:['Mini sesión','Mini session'], price:45000, dur:['1 hora','1 hour'], fotos:'10', video:'—',
+    {cat:'sesiones', n:['Mini sesión','Mini session'], price:45000, dur:['1 hora','1 hour'], fotos:'8', video:'—',
       inc:[['Una locación','One location'], NUBE]},
-    {cat:'sesiones', n:['Pareja o familia','Couple or family'], price:60000, dur:['1,5 horas','1.5 hours'], fotos:'25', video:'—', pop:true,
+    {cat:'sesiones', n:['Pareja o familia','Couple or family'], price:60000, dur:['1,5 horas','1.5 hours'], fotos:'20', video:'—', pop:true,
       inc:[['Hasta 2 locaciones','Up to 2 locations'], NUBE]},
-    {cat:'sesiones', n:['Compromiso','Engagement'], price:75000, dur:['2 horas','2 hours'], fotos:'35', video:'—',
+    {cat:'sesiones', n:['Compromiso','Engagement'], price:75000, dur:['2 horas','2 hours'], fotos:'30', video:'—',
       inc:[['2 looks o locaciones','2 looks or locations'], NUBE]},
 
     {cat:'medida', n:['Foto profesional','Professional portrait'], price:25000, dur:['30 minutos','30 minutes'], fotos:['3 retocadas','3 retouched'], video:'—',
@@ -94,6 +94,13 @@ const SITE = {
 
   /* Sonido también al pasar el mouse por el botón (false = solo suena al hacer clic o tocar). */
   sonidoAlPasarMouse: false,
+
+  /* Clic suave de cámara al escoger una fecha en el calendario del formulario. */
+  sonidoCalendario: true,
+
+  /* Sugerencias de lugares al escribir en «Lugar o zona» (datos de OpenStreetMap vía Photon, sin costo).
+     Pon false para desactivarlas; el campo sigue funcionando escribiendo a mano. */
+  buscadorLugares: true,
 
   /* FOTOS DESTACADAS: el carrusel con flechas de arriba y la mini galería de la tarjeta.
      Hay espacio para 16 fotos propias (no se repiten en el portafolio); si subes menos, se muestran solo las que existan. Carpeta: images/destacadas/

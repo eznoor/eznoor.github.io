@@ -30,6 +30,7 @@
   }
 
   let edgePort, edgePkgTabs, edgePkgs;
+  let calAPI = null;
   const CHEV = {l:'<path d="M15 5l-7 7 7 7"/>', r:'<path d="M9 5l7 7-7 7"/>'};
   /* Flechas sobre una sombra a los lados (solo en celular) para filas que se deslizan */
   function addEdges(el, cls){
@@ -85,6 +86,18 @@
       const s = ac.createBufferSource(); s.buffer = audio.buf;
       const g = ac.createGain(); g.gain.value = vol || 1;
       s.connect(g); g.connect(ac.destination); s.start();
+    } catch (e) {}
+  }
+  /* "Blink": tintineo corto y brillante (tres notas rápidas) para el calendario */
+  function blink(){
+    const ac = audio.ac; if (!ac || ac.state !== 'running') return;
+    try {
+      const now = ac.currentTime;
+      [[1568, 0, .20, .16], [2093, .075, .18, .20], [2637, .15, .12, .28]].forEach(([f, t, v, d]) => {
+        const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, now + t); g.gain.exponentialRampToValueAtTime(v, now + t + .012); g.gain.exponentialRampToValueAtTime(0.0001, now + t + d);
+        o.connect(g); g.connect(ac.destination); o.start(now + t); o.stop(now + t + d + .02);
+      });
     } catch (e) {}
   }
   /* Detalle escondido del botón flotante:
@@ -291,6 +304,150 @@
     $('#faq').innerHTML = `<div class="col">${f.slice(0, mid).map(item).join('')}</div><div class="col">${f.slice(mid).map(item).join('')}</div>`;
   }
 
+  /* Calendario para escoger la fecha del evento (en lugar de escribirla) */
+  function initCalendar(){
+    const inp = $('#f-fecha'); if (!inp) return null;
+    const fld = inp.closest('.fld'), ic = fld.querySelector('.fi'), dow = $('#fDow');
+    const cal = document.createElement('div'); cal.className = 'cal'; cal.hidden = true; cal.setAttribute('role', 'dialog'); fld.appendChild(cal);
+    const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+    if (touch) inp.readOnly = true;            // en celular se escoge con el calendario, sin abrir el teclado
+    ic.style.pointerEvents = 'auto'; ic.style.cursor = 'pointer';
+    let view = null, sel = null, open = false, stamping = false;
+    const pad = n => String(n).padStart(2, '0'), cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+    const fmt = d => pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
+    const noon = d => { const x = new Date(d); x.setHours(12, 0, 0, 0); return x; };
+    const parse = s => { const m = (s || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/); if (!m) return null; const d = new Date(+m[3], +m[2] - 1, +m[1], 12); return d.getDate() === +m[1] && d.getMonth() === +m[2] - 1 ? d : null; };
+    const same = (a, b) => a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    const long = d => cap(d.toLocaleDateString(locale(), {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'}));
+    function showDow(bounce){
+      const d = parse(inp.value);
+      if (d && inp.validity.valid) { dow.textContent = cap(d.toLocaleDateString(locale(), {weekday: 'long'})); dow.classList.add('on'); if (bounce) { dow.classList.remove('pop'); void dow.offsetWidth; dow.classList.add('pop'); } }
+      else { dow.textContent = ''; dow.classList.remove('on', 'pop'); }
+    }
+    function render(){
+      const today = noon(new Date()), y = view.getFullYear(), m = view.getMonth();
+      const first = new Date(y, m, 1, 12), lead = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate();
+      const names = Array.from({length: 7}, (_, k) => cap(new Date(2024, 0, 1 + k, 12).toLocaleDateString(locale(), {weekday: 'short'}).replace('.', '')).slice(0, 2));
+      const canPrev = y > today.getFullYear() || (y === today.getFullYear() && m > today.getMonth());
+      let cells = '';
+      for (let k = 0; k < lead; k++) cells += '<span class="e"></span>';
+      for (let d = 1; d <= days; d++) {
+        const dt = new Date(y, m, d, 12), past = dt < new Date(today.getFullYear(), today.getMonth(), today.getDate(), 0, 0, 0);
+        const cls = ['d', same(dt, sel) ? 'sel' : '', same(dt, today) ? 'today' : '', (dt.getDay() === 0 || dt.getDay() === 6) ? 'we' : ''].filter(Boolean).join(' ');
+        cells += `<button type="button" class="${cls}" data-d="${d}" ${past ? 'disabled' : ''} aria-label="${esc(long(dt))}" aria-pressed="${same(dt, sel)}">${d}</button>`;
+      }
+      cal.setAttribute('aria-label', tx('cal.label'));
+      cal.innerHTML = `<div class="ch"><button type="button" class="cn" data-go="-1" ${canPrev ? '' : 'disabled'} aria-label="${esc(tx('cal.prev'))}">‹</button>
+        <b>${esc(cap(view.toLocaleDateString(locale(), {month: 'long', year: 'numeric'})))}</b>
+        <button type="button" class="cn" data-go="1" aria-label="${esc(tx('cal.next'))}">›</button></div>
+        <div class="cw">${names.map(n => `<span>${n}</span>`).join('')}</div><div class="cg">${cells}</div>
+        <div class="cf"><span class="cl">${sel ? esc(long(sel)) : esc(tx('cal.pick'))}</span><span class="ca"><button type="button" data-act="today">${esc(tx('cal.today'))}</button><button type="button" data-act="clear">${esc(tx('cal.clear'))}</button></span></div>`;
+    }
+    // Estampa 🎉 con confeti en los colores de Eznoor que "cae" sobre el calendario
+    function stamp(d){
+      const old = cal.querySelector('.stamp'); if (old) old.remove();
+      const mon = d.toLocaleDateString(locale(), {month: 'short'}).replace('.', '').toUpperCase();
+      const cols = ['#0B9FA0', '#5BD6CC', '#067C80', '#10171A', '#0B9FA0', '#5BD6CC'];
+      let conf = '';
+      for (let k = 0; k < 22; k++) { const an = Math.random() * Math.PI * 2, dist = 55 + Math.random() * 90; conf += `<i style="--dx:${(Math.cos(an) * dist).toFixed(0)}px;--dy:${(Math.sin(an) * dist * .9 - 18).toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg;--c:${cols[k % cols.length]}"></i>`; }
+      const st = document.createElement('div'); st.className = 'stamp';
+      st.innerHTML = `<div class="confetti">${conf}</div><div class="seal"><span class="em">🎉</span><b>${d.getDate()}</b><small>${esc(mon)} · ${d.getFullYear()}</small></div>`;
+      cal.appendChild(st);
+    }
+    function openCal(){
+      if (open) return; open = true;
+      const d = parse(inp.value) || noon(new Date()); sel = parse(inp.value) || sel;
+      view = new Date(d.getFullYear(), d.getMonth(), 1, 12); render(); cal.hidden = false; cal.classList.add('in');
+    }
+    function closeCal(){ if (!open) return; open = false; cal.classList.remove('in'); cal.hidden = true; }
+    function pick(d, btn){
+      sel = noon(d); inp.value = fmt(sel); inp.dispatchEvent(new Event('input', {bubbles: true}));
+      view = new Date(sel.getFullYear(), sel.getMonth(), 1, 12);
+      if (btn) { cal.querySelectorAll('.d.sel').forEach(x => x.classList.remove('sel')); btn.classList.add('sel', 'boom'); const l = cal.querySelector('.cl'); if (l) { l.textContent = long(sel); l.classList.add('pop'); } }
+      showDow(true);
+      const calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      stamp(sel); stamping = true;
+      if (SITE.sonidoCalendario !== false && !calm) blink();
+      setTimeout(() => { stamping = false; closeCal(); }, calm ? 350 : 1400);
+    }
+    // apertura
+    inp.addEventListener('click', openCal);
+    inp.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'Enter' && !inp.value) { e.preventDefault(); openCal(); } if (e.key === 'Escape') closeCal(); });
+    ic.addEventListener('click', () => open ? closeCal() : (openCal(), inp.focus({preventScroll: true})));
+    // se ejecuta después de la máscara DD/MM/AAAA y de su validación
+    inp.addEventListener('input', () => setTimeout(() => { const d = parse(inp.value); if (d && inp.validity.valid) { sel = d; view = new Date(d.getFullYear(), d.getMonth(), 1, 12); if (open && !stamping) render(); } showDow(false); }, 0));
+    document.addEventListener('click', e => { if (open && !fld.contains(e.target)) closeCal(); });
+    // dentro del calendario
+    cal.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.go) { view = new Date(view.getFullYear(), view.getMonth() + +b.dataset.go, 1, 12); render(); return; }
+      if (b.dataset.act === 'today') { pick(noon(new Date()), null); render(); const t = cal.querySelector('.d.today'); if (t) t.classList.add('sel', 'boom'); return; }
+      if (b.dataset.act === 'clear') { sel = null; inp.value = ''; inp.dispatchEvent(new Event('input', {bubbles: true})); render(); return; }
+      if (b.classList.contains('d')) pick(new Date(view.getFullYear(), view.getMonth(), +b.dataset.d, 12), b);
+    });
+    cal.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeCal(); inp.focus({preventScroll: true}); return; }
+      const step = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7}[e.key]; if (!step) return;
+      const b = document.activeElement; if (!b || !b.classList.contains('d')) return;
+      e.preventDefault(); const n = cal.querySelector('.d[data-d="' + (+b.dataset.d + step) + '"]:not([disabled])'); if (n) n.focus();
+    });
+    return {refresh(){ if (open) render(); showDow(false); }};
+  }
+
+  /* Sugerencias de lugares mientras se escribe (Photon / OpenStreetMap). Siempre se puede escribir a mano. */
+  function initPlaces(){
+    const inp = $('#f-lugar'); if (!inp || SITE.buscadorLugares === false || !window.fetch) return;
+    const fld = inp.closest('.fld'), box = document.createElement('div');
+    box.className = 'sug'; box.hidden = true; box.setAttribute('role', 'listbox'); fld.appendChild(box);
+    inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-autocomplete', 'list');
+    let timer = null, ctl = null, list = [], idx = -1; const cache = {};
+    const parts = f => {
+      const p = f.properties || {}, main = p.name || [p.street, p.housenumber].filter(Boolean).join(' ') || '';
+      const sub = [p.district || p.locality, p.city, p.county || p.state].filter((v, k, ar) => v && v !== main && ar.indexOf(v) === k).slice(0, 2).join(', ');
+      return {main, sub};
+    };
+    function close(){ box.hidden = true; inp.setAttribute('aria-expanded', 'false'); idx = -1; }
+    function render(){
+      if (!list.length) { close(); return; }
+      box.innerHTML = list.map((f, k) => { const {main, sub} = parts(f); return `<button type="button" role="option" data-k="${k}"><b>${esc(main)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}</button>`; }).join('') + `<p class="at">${esc(tx('map.attr'))}</p>`;
+      box.setAttribute('aria-label', tx('map.label')); box.hidden = false; inp.setAttribute('aria-expanded', 'true'); idx = -1;
+    }
+    function choose(k){
+      const f = list[k]; if (!f) return; const {main, sub} = parts(f), c = (f.geometry || {}).coordinates || [];
+      inp.value = main + (sub ? ', ' + sub : '');
+      if (c.length === 2) { inp.dataset.lat = c[1]; inp.dataset.lon = c[0]; inp.dataset.txt = inp.value; }
+      close(); inp.focus({preventScroll: true});
+    }
+    async function search(q){
+      if (cache[q]) return cache[q];
+      if (ctl) ctl.abort(); ctl = new AbortController();
+      const url = 'https://photon.komoot.io/api/?q=' + encodeURIComponent(q) + '&limit=6&lat=9.93&lon=-84.08&bbox=-85.96,8.0,-82.5,11.25';
+      const r = await fetch(url, {signal: ctl.signal}); if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      return cache[q] = (j.features || []).filter(f => f.properties && (!f.properties.countrycode || f.properties.countrycode === 'CR') && parts(f).main);
+    }
+    inp.addEventListener('input', () => {
+      delete inp.dataset.lat; delete inp.dataset.lon; delete inp.dataset.txt;
+      const q = inp.value.trim(); clearTimeout(timer);
+      if (q.length < 3) { close(); return; }
+      timer = setTimeout(async () => {
+        try { const res = await search(q); if (inp.value.trim() !== q) return; list = res; render(); }
+        catch (e) { if (e.name !== 'AbortError') close(); }
+      }, 450);
+    });
+    box.addEventListener('mousedown', e => e.preventDefault());        // no pierde el foco del campo
+    box.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) choose(+b.dataset.k); });
+    inp.addEventListener('keydown', e => {
+      if (box.hidden) return;
+      const n = box.querySelectorAll('button[data-k]').length;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); idx = (idx + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; box.querySelectorAll('button[data-k]').forEach((b, k) => b.classList.toggle('on', k === idx)); }
+      else if (e.key === 'Enter' && idx >= 0) { e.preventDefault(); choose(idx); }
+      else if (e.key === 'Escape') close();
+    });
+    document.addEventListener('click', e => { if (!box.hidden && !fld.contains(e.target)) close(); });
+    inp.addEventListener('blur', () => setTimeout(close, 150));
+  }
+
   /* El ícono del tipo de evento cambia según lo que escoja la persona */
   const TIPO_IC = ['rings', 'crown', 'gift', 'building', 'camera', 'box', 'video', 'sparkle'];
   function setTipoIcon(){
@@ -380,13 +537,31 @@
     $('#lbClose').addEventListener('click', () => $('#lb').close());
     $('#lb').addEventListener('click', e => { if (e.target === $('#lb')) $('#lb').close(); });
     $('#f-tipo').addEventListener('change', setTipoIcon);
+    calAPI = initCalendar();
+    initPlaces();
+    const fd = $('#f-fecha');
+    fd.addEventListener('input', () => {
+      const d = fd.value.replace(/\D/g, '').slice(0, 8);
+      fd.value = d.length > 4 ? d.slice(0, 2) + '/' + d.slice(2, 4) + '/' + d.slice(4) : d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+      let msg = '';
+      if (fd.value) {
+        const m = fd.value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/), bad = P('Escribe la fecha como DD/MM/AAAA', 'Write the date as DD/MM/YYYY');
+        if (!m) msg = bad; else {
+          const dt = new Date(+m[3], +m[2] - 1, +m[1], 12), hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+          if (dt.getDate() !== +m[1] || dt.getMonth() !== +m[2] - 1) msg = bad; else if (dt < hoy) msg = P('Esa fecha ya pasó', 'That date is in the past');
+        }
+      }
+      fd.setCustomValidity(msg);
+    });
     $('#waForm').addEventListener('submit', e => {
       e.preventDefault();
       const f = e.target, v = n => f.elements[n].value.trim();
-      const fecha = v('fecha') ? new Date(v('fecha') + 'T12:00:00').toLocaleDateString(locale(), {weekday:'long', day:'numeric', month:'long', year:'numeric'}) : P('por definir','to be decided');
+      const li = f.elements.lugar, mapa = (li.dataset.lat && li.dataset.txt === li.value.trim()) ? ' (' + tx('map.link') + ': https://www.google.com/maps/search/?api=1&query=' + li.dataset.lat + ',' + li.dataset.lon + ')' : '';
+      let fecha = P('por definir', 'to be decided');
+      if (v('fecha')) { const [dd, mm, yy] = v('fecha').split('/').map(Number); fecha = v('fecha') + ' (' + new Date(yy, mm - 1, dd, 12).toLocaleDateString(locale(), {weekday: 'long'}) + ')'; }
       const msg = P(
-        ['Hola, soy ' + v('nombre') + '.', 'Quiero cotizar: ' + v('tipo') + '.', 'Fecha: ' + fecha + '.', 'Lugar: ' + (v('lugar') || 'por definir') + '.', v('msg') ? 'Detalle: ' + v('msg') : ''],
-        ['Hi, my name is ' + v('nombre') + '.', 'I’d like a quote for: ' + v('tipo') + '.', 'Date: ' + fecha + '.', 'Place: ' + (v('lugar') || 'to be decided') + '.', v('msg') ? 'Details: ' + v('msg') : '']
+        ['Hola, soy ' + v('nombre') + '.', 'Quiero cotizar: ' + v('tipo') + '.', 'Fecha: ' + fecha + '.', 'Lugar: ' + (v('lugar') || 'por definir') + '.' + mapa, v('msg') ? 'Detalle: ' + v('msg') : ''],
+        ['Hi, my name is ' + v('nombre') + '.', 'I’d like a quote for: ' + v('tipo') + '.', 'Date: ' + fecha + '.', 'Place: ' + (v('lugar') || 'to be decided') + '.' + mapa, v('msg') ? 'Details: ' + v('msg') : '']
       ).filter(Boolean).join('\n');
       window.open(wa(msg), '_blank', 'noopener');
     });
@@ -417,6 +592,7 @@
     renderContact();
     bindForm();
     fitHero();
+    if (calAPI) calAPI.refresh();
     $('#nameLink').href = LINKS.nombre;
     $('#rail').innerHTML = redes().map(r => `<a href="${esc(r[2])}" target="_blank" rel="noopener" aria-label="${esc(r[1])}">${ico(r[0])}</a>`).join('');
   };

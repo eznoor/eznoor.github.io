@@ -585,3 +585,58 @@ form.wa .fld input,form.wa .fld select{padding-left:48px}
 .fab.snap .fab-glow{animation:icflash .4s ease-out}
 @keyframes icflash{0%{opacity:.95;transform:scale(.25)}100%{opacity:0;transform:scale(1.5)}}
 @media (prefers-reduced-motion:reduce){.fab.snap .fab-glow{animation:none}}
+
+/* ================= Calendario del formulario (compacto) ================= */
+form.wa #f-fecha{padding-right:118px}
+.dow{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:700 .76rem var(--sans);letter-spacing:.04em;color:#067C80;opacity:0;pointer-events:none;white-space:nowrap}
+.dow.on{opacity:1}
+.dow.pop{animation:dowpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes dowpop{0%{transform:translateY(-50%) scale(.4);opacity:0}100%{transform:translateY(-50%) scale(1);opacity:1}}
+.cal{position:absolute;left:0;top:calc(100% + 8px);z-index:40;width:min(100%,268px);background:#fff;color:#10171A;border-radius:14px;padding:10px 10px 8px;overflow:hidden;box-shadow:0 14px 38px rgba(0,0,0,.42),0 0 0 1px rgba(11,159,160,.35);transform-origin:top left}
+.cal[hidden]{display:none}
+.cal.in{animation:calin .26s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes calin{0%{opacity:0;transform:translateY(-6px) scale(.95)}100%{opacity:1;transform:none}}
+.cal .ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.cal .ch b{font:700 .86rem var(--sans);letter-spacing:.01em}
+.cal .cn{width:30px;height:30px;border:0;border-radius:50%;background:#EAF6F6;color:#067C80;font:700 1.15rem/1 var(--sans);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.cal .cn:hover:not(:disabled){background:#0B9FA0;color:#fff}
+.cal .cn:disabled{opacity:.3;cursor:default}
+.cal .cw,.cal .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center}
+.cal .cw span{font:700 .6rem var(--sans);letter-spacing:.05em;color:#5A6B70;padding:4px 0}
+.cal .d{position:relative;aspect-ratio:1;border:0;border-radius:50%;background:none;color:#10171A;font:500 .8rem var(--sans);cursor:pointer;padding:0;transition:background .15s,color .15s}
+.cal .d.we{color:#067C80}
+.cal .d:hover:not(:disabled){background:#D9F1F1}
+.cal .d:disabled{color:#B9C3C6;cursor:default}
+.cal .d.today{box-shadow:inset 0 0 0 2px #0B9FA0}
+.cal .d.sel{background:#0B9FA0;color:#fff;font-weight:700;box-shadow:none}
+.cal .d.boom{animation:dpop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes dpop{0%{transform:scale(.6)}55%{transform:scale(1.25)}100%{transform:scale(1)}}
+.cal .cf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding-top:7px;border-top:1px solid #E3EBEC}
+.cal .cl{font:600 .68rem var(--sans);color:#067C80;min-width:0}
+.cal .cl.pop{animation:clpop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes clpop{0%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:none}}
+.cal .ca{display:flex;gap:5px;flex:none}
+.cal .ca button{border:0;background:#EAF6F6;color:#067C80;font:700 .66rem var(--sans);border-radius:999px;padding:5px 9px;cursor:pointer}
+.cal .ca button:hover{background:#0B9FA0;color:#fff}
+/* Estampa con confeti al escoger la fecha */
+.stamp{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:stampbg 1.35s ease both}
+@keyframes stampbg{0%{background:rgba(255,255,255,0)}22%{background:rgba(255,255,255,.88)}88%{background:rgba(255,255,255,.88)}100%{background:rgba(255,255,255,0)}}
+.seal{position:relative;text-align:center;padding:9px 18px 8px;border:3px solid #0B9FA0;border-radius:14px;background:#fff;color:#067C80;box-shadow:0 5px 0 rgba(6,124,128,.2);animation:stampin .72s cubic-bezier(.2,1.2,.4,1) both;transform:rotate(-6deg)}
+.seal .em{display:block;font-size:1.9rem;line-height:1.05}
+.seal b{display:block;font:800 1.55rem/1 var(--sans);letter-spacing:.02em;margin-top:2px}
+.seal small{display:block;font:700 .6rem var(--sans);letter-spacing:.16em;text-transform:uppercase;margin-top:2px}
+@keyframes stampin{0%{opacity:0;transform:translateY(-130px) scale(2.1) rotate(-20deg)}52%{opacity:1;transform:translateY(0) scale(.9) rotate(-6deg)}72%{transform:translateY(0) scale(1.07) rotate(-6deg)}100%{opacity:1;transform:translateY(0) scale(1) rotate(-6deg)}}
+.seal::after{content:"";position:absolute;inset:-6px;border-radius:18px;border:3px solid #5BD6CC;opacity:0;animation:shock .5s .36s ease-out both}
+@keyframes shock{0%{opacity:.9;transform:scale(.92)}100%{opacity:0;transform:scale(1.55)}}
+.confetti i{position:absolute;left:50%;top:50%;width:6px;height:10px;border-radius:2px;background:var(--c);opacity:0;animation:conf 1s .36s cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes conf{0%{opacity:1;transform:translate(-50%,-50%) rotate(0) scale(1)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(var(--r)) scale(.8)}}
+@media (prefers-reduced-motion:reduce){.cal.in,.cal .d.boom,.cal .cl.pop,.dow.pop,.stamp,.seal,.seal::after{animation:none}.confetti{display:none}.seal{transform:rotate(-6deg)}}
+
+/* Sugerencias de lugares */
+.sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:#fff;color:#10171A;border-radius:12px;max-height:260px;overflow:auto;box-shadow:0 14px 38px rgba(0,0,0,.42),0 0 0 1px rgba(11,159,160,.35)}
+.sug[hidden]{display:none}
+.sug button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 14px;cursor:pointer;font:500 .9rem var(--sans);color:#10171A;border-bottom:1px solid #EEF3F4}
+.sug button b{display:block;font-weight:700}
+.sug button span{display:block;font-size:.76rem;color:#5A6B70;margin-top:1px}
+.sug button:hover,.sug button.on{background:#EAF6F6}
+.sug .at{margin:0;padding:6px 14px 8px;font-size:.66rem;color:#7B8A8E}
