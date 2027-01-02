@@ -376,7 +376,8 @@
     ic.addEventListener('click', () => open ? closeCal() : (openCal(), inp.focus({preventScroll: true})));
     // se ejecuta después de la máscara DD/MM/AAAA y de su validación
     inp.addEventListener('input', () => setTimeout(() => { const d = parse(inp.value); if (d && inp.validity.valid) { sel = d; view = new Date(d.getFullYear(), d.getMonth(), 1, 12); if (open && !stamping) render(); } showDow(false); }, 0));
-    document.addEventListener('click', e => { if (open && !fld.contains(e.target)) closeCal(); });
+    // composedPath() guarda la ruta del clic tal como era al hacerlo: así un botón que se redibuja (flechas de mes) no cuenta como «clic afuera»
+    document.addEventListener('click', e => { if (open && !(e.composedPath ? e.composedPath().includes(fld) : fld.contains(e.target))) closeCal(); });
     // dentro del calendario
     cal.addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
@@ -444,7 +445,7 @@
       else if (e.key === 'Enter' && idx >= 0) { e.preventDefault(); choose(idx); }
       else if (e.key === 'Escape') close();
     });
-    document.addEventListener('click', e => { if (!box.hidden && !fld.contains(e.target)) close(); });
+    document.addEventListener('click', e => { if (!box.hidden && !(e.composedPath ? e.composedPath().includes(fld) : fld.contains(e.target))) close(); });
     inp.addEventListener('blur', () => setTimeout(close, 150));
   }
 
